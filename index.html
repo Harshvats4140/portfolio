@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090a0f">
+  <meta name="description" content="Portfolio of Harshvardhan — full stack developer, cybersecurity student, founder, and community builder.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Harshvardhan — Developer &amp; Community Builder">
+  <meta property="og:description" content="Full stack developer, cybersecurity student, founder, and community builder: 10,000+ community members and 2,000+ students mentored.">
+  <title>Harshvardhan — Developer & Community Builder</title>
+  <style>
+    :root {
+      --bg: #090a0f;
+      --panel: rgba(20, 22, 31, .78);
+      --panel-2: rgba(27, 29, 40, .92);
+      --text: #f7f7f4;
+      --muted: #a6a8b3;
+      --lime: #d4ff67;
+      --violet: #9b8cff;
+      --cyan: #72d8ff;
+      --orange: #ffad73;
+      --line: rgba(255, 255, 255, .09);
+      --max: 1180px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+    body {
+      margin: 0;
+      min-width: 0;
+      overflow-x: hidden;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 82% 8%, rgba(155, 140, 255, .13), transparent 28rem),
+        radial-gradient(circle at 12% 42%, rgba(212, 255, 103, .055), transparent 24rem),
+        #090a0f;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      z-index: -2;
+      inset: 0;
+      opacity: .14;
+      background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 52px 52px;
+      mask-image: linear-gradient(to bottom, #000, transparent 86%);
+    }
+    a { color: inherit; }
+    .shell { width: min(var(--max), calc(100% - 64px)); margin-inline: auto; }
+    .noise {
+      position: fixed;
+      z-index: 50;
+      inset: 0;
+      pointer-events: none;
+      opacity: .035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+    }
+
+    .nav {
+      position: fixed;
+      z-index: 40;
+      top: 16px;
+      left: 50%;
+      width: min(1060px, calc(100% - 32px));
+      min-height: 58px;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 9px 10px 9px 16px;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 18px;
+      background: rgba(12,13,19,.78);
+      box-shadow: 0 18px 55px rgba(0,0,0,.32), inset 0 1px rgba(255,255,255,.055);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 11px;
+      color: #171b11;
+      background: var(--lime);
+      font-size: 12px;
+      box-shadow: 0 8px 25px rgba(212,255,103,.18);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 1.7vw, 24px);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .nav-links a {
+      color: #c7c8d0;
+      font-size: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: color .2s, transform .2s;
+    }
+    .nav-links a:hover { color: var(--lime); transform: translateY(-1px); }
+    .nav-cta {
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 14px;
+      border-radius: 12px;
+      color: #151910;
+      background: var(--lime);
+      font-size: 10px;
+      font-weight: 850;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(212,255,103,.16); }
+    .language-picker { display: flex; flex: 0 0 auto; align-items: center; gap: 3px; padding: 3px; border: 1px solid rgba(255,255,255,.1); border-radius: 12px; background: rgba(255,255,255,.035); }
+    .language-option { min-height: 30px; padding: 0 8px; border: 0; border-radius: 8px; color: #aeb0bb; background: transparent; font: inherit; font-size: 9px; font-weight: 800; cursor: pointer; transition: background .2s, color .2s, transform .2s; }
+    .language-option:hover { color: var(--lime); }
+    .language-option[aria-pressed="true"] { color: #171b11; background: var(--lime); box-shadow: 0 4px 14px rgba(212,255,103,.12); }
+    .language-short { display: none; }
+
+    .hero {
+      position: relative;
+      min-height: 760px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 40px;
+      padding-top: 108px;
+      padding-bottom: 70px;
+      perspective: 1400px;
+    }
+    .hero-copy { position: relative; z-index: 3; transform: translate3d(var(--cx,0),var(--cy,0),0); transition: transform .18s ease-out; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 20px;
+      color: var(--lime);
+      font-size: 9px;
+      font-weight: 850;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--lime); }
+    .hero h1 {
+      max-width: 690px;
+      margin: 0;
+      font-size: clamp(64px, 8.2vw, 112px);
+      line-height: .86;
+      letter-spacing: -.09em;
+      font-weight: 780;
+    }
+    .hero h1 span {
+      display: block;
+      color: transparent;
+      background: linear-gradient(100deg, #fff 3%, #b9afff 65%, #d4ff67 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+    .hero-lead {
+      max-width: 520px;
+      margin: 26px 0 0;
+      color: #bec0c8;
+      font-size: clamp(15px, 1.5vw, 18px);
+      line-height: 1.72;
+    }
+    .hero-lead strong { color: #fff; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 17px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      font-size: 11px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s, border-color .2s;
+    }
+    .button.primary { border-color: var(--lime); color: #151910; background: var(--lime); }
+    .button.secondary { background: rgba(255,255,255,.035); }
+    .button:hover { transform: translateY(-3px); border-color: rgba(212,255,103,.45); box-shadow: 0 14px 34px rgba(0,0,0,.2); }
+    .button.linkedin { border-color: rgba(114,216,255,.2); color: #bceeff; background: rgba(114,216,255,.055); }
+    .button.resume-download { border-color: rgba(155,140,255,.24); color: #d3cbff; background: rgba(155,140,255,.07); }
+    .hero-meta { display: flex; align-items: center; gap: 9px; margin-top: 26px; color: #7f8291; font-size: 10px; }
+    .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 15px rgba(212,255,103,.8); animation: pulse 2s infinite; }
+    @keyframes pulse { 50% { box-shadow: 0 0 2px rgba(212,255,103,.5); } }
+    .major-strip {
+      position: relative;
+      z-index: 5;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      overflow: hidden;
+      margin: -28px auto 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.055);
+      box-shadow: 0 20px 50px rgba(0,0,0,.22);
+      backdrop-filter: blur(16px);
+    }
+    .major-stat {
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 18px 20px;
+      background: rgba(15,17,24,.92);
+    }
+    .major-stat strong {
+      margin-bottom: 6px;
+      color: var(--lime);
+      font-size: clamp(18px, 2vw, 25px);
+      letter-spacing: -.05em;
+    }
+    .major-stat span {
+      color: #aeb0bb;
+      font-size: 9px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .hero-art {
+      position: relative;
+      min-height: 530px;
+      display: grid;
+      place-items: center;
+      transform: translate3d(var(--ax,0),var(--ay,0),0);
+      transition: transform .18s ease-out;
+      transform-style: preserve-3d;
+    }
+    .art-glow {
+      position: absolute;
+      width: 410px;
+      height: 410px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(155,140,255,.24), rgba(155,140,255,.03) 58%, transparent 72%);
+      filter: blur(8px);
+    }
+    .ring {
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      border: 1px solid rgba(202,194,255,.16);
+      border-radius: 50%;
+      transform: rotateX(68deg) rotateZ(-28deg);
+      transform-style: preserve-3d;
+      animation: ring 24s linear infinite;
+    }
+    .ring::before, .ring::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 22px rgba(212,255,103,.75);
+    }
+    .ring::before { top: 12%; left: 18%; }
+    .ring::after { right: 10%; bottom: 22%; width: 7px; height: 7px; background: var(--violet); }
+    .ring.two {
+      width: 370px;
+      height: 370px;
+      border-color: rgba(212,255,103,.13);
+      transform: rotateX(66deg) rotateZ(54deg);
+      animation-duration: 31s;
+      animation-direction: reverse;
+    }
+    .ring.two::before { top: auto; right: 13%; bottom: 8%; left: auto; background: var(--orange); }
+    @keyframes ring { to { transform: rotateX(68deg) rotateZ(332deg); } }
+    .ring.two { animation-name: ringTwo; }
+    @keyframes ringTwo { to { transform: rotateX(66deg) rotateZ(-306deg); } }
+
+    .portrait {
+      position: relative;
+      z-index: 4;
+      width: 300px;
+      height: 380px;
+      padding: 9px;
+      border: 1px solid rgba(255,255,255,.19);
+      border-radius: 31px;
+      background: linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.025) 45%, rgba(155,140,255,.12));
+      box-shadow: 0 46px 100px rgba(0,0,0,.48), inset 0 1px rgba(255,255,255,.2);
+      transform: rotateY(-10deg) rotateX(5deg) translateZ(30px);
+      transform-style: preserve-3d;
+      transition: transform .16s ease-out;
+    }
+    .portrait img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 23px;
+      object-fit: cover;
+      filter: saturate(.82) contrast(1.04);
+    }
+    .portrait::after {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border-radius: 23px;
+      pointer-events: none;
+      background: linear-gradient(125deg, rgba(255,255,255,.13), transparent 34%);
+    }
+    .float-chip {
+      position: absolute;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 12px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 12px;
+      background: rgba(24,26,37,.84);
+      box-shadow: 0 13px 32px rgba(0,0,0,.28);
+      backdrop-filter: blur(12px);
+      font-size: 9px;
+      font-weight: 750;
+      animation: float 5s ease-in-out infinite;
+    }
+    .float-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--violet); }
+    .chip-1 { top: 16%; left: 1%; }
+    .chip-2 { top: 29%; right: -3%; animation-delay: -1.5s; }
+    .chip-2::before { background: var(--lime); }
+    .chip-3 { bottom: 13%; left: 4%; animation-delay: -3s; }
+    .chip-3::before { background: var(--orange); }
+    .focus-card {
+      position: absolute;
+      z-index: 7;
+      right: -4%;
+      bottom: 10%;
+      min-width: 205px;
+      padding: 13px 15px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 15px;
+      background: rgba(23,26,37,.9);
+      box-shadow: 0 18px 40px rgba(0,0,0,.32);
+      transform: translateZ(70px);
+    }
+    .focus-card small { display: block; margin-bottom: 5px; color: #777b8b; font-size: 8px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .focus-card strong { font-size: 11px; }
+    @keyframes float { 50% { transform: translateY(-9px); } }
+
+    .section { position: relative; padding: 72px 0; }
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 28px;
+    }
+    .kicker { margin: 0 0 9px; color: var(--lime); font-size: 9px; font-weight: 850; letter-spacing: .22em; text-transform: uppercase; }
+    .section h2 { margin: 0; font-size: clamp(34px, 4vw, 50px); line-height: 1; letter-spacing: -.06em; }
+    .section-intro { max-width: 440px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(30,33,45,.92), rgba(18,20,28,.92));
+      box-shadow: 0 22px 60px rgba(0,0,0,.18), inset 0 1px rgba(255,255,255,.04);
+      transform-style: preserve-3d;
+      transition: transform .16s ease-out, border-color .25s, box-shadow .25s;
+    }
+    .card:hover { border-color: rgba(212,255,103,.18); box-shadow: 0 30px 70px rgba(0,0,0,.25), inset 0 1px rgba(255,255,255,.06); }
+
+    .about-card {
+      min-height: 190px;
+      display: grid;
+      grid-template-columns: 1fr 190px;
+      align-items: center;
+      gap: 25px;
+      overflow: hidden;
+      padding: clamp(28px, 4vw, 46px);
+    }
+    .about-card::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      bottom: -170px;
+      width: 340px;
+      height: 340px;
+      border: 1px solid rgba(155,140,255,.14);
+      border-radius: 50%;
+      box-shadow: 0 0 0 32px rgba(155,140,255,.025), 0 0 0 64px rgba(155,140,255,.015);
+    }
+    .about-copy { position: relative; z-index: 2; max-width: 760px; margin: 0; color: #d1d1d7; font-size: clamp(16px, 1.8vw, 20px); line-height: 1.72; }
+    .about-stat { position: relative; z-index: 2; padding-left: 22px; border-left: 1px solid var(--line); }
+    .about-stat strong { display: block; color: var(--lime); font-size: 21px; letter-spacing: -.04em; }
+    .about-stat span { display: block; margin-top: 7px; color: #858898; font-size: 9px; line-height: 1.6; }
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .inner-card { padding: 24px; }
+    .card-title { display: flex; align-items: center; gap: 11px; margin: 0 0 19px; font-size: 14px; }
+    .icon-box { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 11px; color: var(--lime); background: rgba(212,255,103,.09); }
+    .icon-box svg { width: 16px; height: 16px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      padding: 9px 11px;
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 10px;
+      color: #d8d8df;
+      background: rgba(255,255,255,.035);
+      font-size: 10px;
+      font-weight: 680;
+      transition: transform .2s, color .2s, border-color .2s;
+    }
+    .tag:hover { transform: translateY(-3px); color: var(--lime); border-color: rgba(212,255,103,.25); }
+
+    .project-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 16px; }
+    .project {
+      position: relative;
+      min-height: 300px;
+      overflow: hidden;
+      padding: 28px;
+    }
+    .project-featured { background: linear-gradient(145deg, rgba(32,35,48,.96), rgba(20,22,31,.96)); }
+    .project-featured::before {
+      content: "";
+      position: absolute;
+      right: -40px;
+      bottom: -80px;
+      width: 300px;
+      height: 300px;
+      border: 1px solid rgba(155,140,255,.16);
+      border-radius: 50%;
+      box-shadow: 0 0 0 38px rgba(155,140,255,.025), 0 0 0 76px rgba(155,140,255,.018);
+    }
+    .project-top { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+    .project-label { color: var(--lime); font-size: 8px; font-weight: 850; letter-spacing: .17em; text-transform: uppercase; }
+    .project-arrow {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: #fff;
+      text-decoration: none;
+      transition: transform .2s, background .2s;
+    }
+    .project-arrow:hover { transform: rotate(45deg); background: var(--lime); color: #151910; }
+    .project h3 { position: relative; z-index: 2; margin: 54px 0 10px; font-size: clamp(25px, 3vw, 40px); letter-spacing: -.05em; }
+    .project p { position: relative; z-index: 2; max-width: 560px; margin: 0 0 18px; color: var(--muted); font-size: 12px; line-height: 1.75; }
+    .case-details { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; margin: 18px 0; }
+    .case-detail { padding: 10px 11px; border: 1px solid rgba(255,255,255,.07); border-radius: 11px; background: rgba(255,255,255,.025); }
+    .case-detail span { display: block; margin-bottom: 5px; color: #777b8c; font-size: 8px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+    .case-detail strong { display: block; color: #e7e7ec; font-size: 10px; line-height: 1.45; }
+    .project-tags { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 7px; }
+    .project-tags span { padding: 7px 9px; border: 1px solid rgba(255,255,255,.07); border-radius: 9px; color: #c9cad3; background: rgba(255,255,255,.03); font-size: 9px; }
+    .project-visit { position: relative; z-index: 2; min-height: 38px; margin-bottom: 15px; padding-inline: 12px; font-size: 9px; }
+    .project-side { display: grid; gap: 16px; }
+    .mini-project { min-height: 142px; display: flex; align-items: end; padding: 22px; }
+    .mini-project h3 { margin: 0 0 7px; font-size: 16px; }
+    .mini-project p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
+    .mini-project-link { display: inline-flex; margin-top: 11px; color: var(--lime); font-size: 9px; font-weight: 800; text-decoration: none; }
+    .mini-project-link:hover { text-decoration: underline; }
+    .mini-details { display: grid; gap: 5px; margin-top: 11px; color: #aeb0bb; font-size: 9px; line-height: 1.5; }
+    .mini-details strong { color: #e5e5ea; }
+
+    .timeline-card { padding: 8px 28px 20px; }
+    .timeline { position: relative; }
+    .timeline::before { content: ""; position: absolute; top: 20px; bottom: 24px; left: 6px; width: 1px; background: linear-gradient(var(--lime), rgba(155,140,255,.12)); }
+    .timeline-item { position: relative; display: grid; grid-template-columns: 92px 1fr; gap: 18px; padding: 22px 0 22px 26px; border-bottom: 1px solid rgba(255,255,255,.055); }
+    .timeline-item:last-child { border: 0; }
+    .timeline-item::before { content: ""; position: absolute; left: 2px; top: 28px; width: 9px; height: 9px; border: 2px solid #1a1d28; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 3px rgba(212,255,103,.08); }
+    .year { color: var(--lime); font-size: 9px; font-weight: 850; }
+    .timeline-item strong { display: block; margin-bottom: 6px; font-size: 12px; }
+    .timeline-item span { color: var(--muted); font-size: 11px; line-height: 1.6; }
+
+    .experience-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .experience-card { min-height: 220px; padding: 22px; }
+    .experience-card .number { color: var(--lime); font-size: 9px; font-weight: 850; }
+    .experience-card h3 { margin: 22px 0 8px; font-size: 15px; }
+    .experience-card p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.65; }
+    .experience-card .role { display: inline-block; margin-top: 15px; color: #d6d6de; font-size: 9px; }
+
+    .highlights-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+    .highlight-card { padding: 24px; }
+    .highlight-card h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; font-size: 13px; }
+    .achievement-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .achievement-list li { position: relative; padding: 0 0 12px 20px; border-bottom: 1px solid rgba(255,255,255,.055); color: #c4c5cf; font-size: 10px; line-height: 1.65; }
+    .achievement-list li:last-child { border: 0; }
+    .achievement-list li::before { content: "✦"; position: absolute; left: 0; top: 0; color: var(--lime); }
+    .highlight-card.achievement-card {
+      border-color: rgba(212,255,103,.16);
+      background: linear-gradient(145deg, rgba(212,255,103,.07), rgba(18,20,28,.94) 48%);
+    }
+    .achievement-feature {
+      margin: 0 0 15px;
+      padding: 12px;
+      border: 1px solid rgba(212,255,103,.12);
+      border-radius: 12px;
+      background: rgba(212,255,103,.055);
+    }
+    .achievement-feature strong { display: block; margin-bottom: 5px; color: var(--lime); font-size: 12px; }
+    .achievement-feature span { color: #bfc1cb; font-size: 9px; line-height: 1.55; }
+    .language-row { display: flex; justify-content: space-between; align-items: center; padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.055); }
+    .language-row:last-child { border: 0; }
+    .language-row strong { font-size: 11px; }
+    .language-rating { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 9px; }
+    .dots { display: flex; gap: 4px; }
+    .dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.12); }
+    .dots i.on { background: var(--lime); box-shadow: 0 0 8px rgba(212,255,103,.35); }
+    .hobby-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .hobby-list li { padding: 8px 10px; border: 1px solid rgba(255,255,255,.07); border-radius: 9px; color: #c9cad3; background: rgba(255,255,255,.025); font-size: 9px; }
+
+    .contact-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 24px;
+    }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      min-height: 78px;
+      padding: 17px;
+      border: 1px solid rgba(255,255,255,.075);
+      border-radius: 15px;
+      text-decoration: none;
+      background: rgba(255,255,255,.025);
+      transition: transform .2s, border-color .2s;
+    }
+    .contact-link .icon-box { width: 42px; height: 42px; flex: 0 0 42px; border-radius: 13px; }
+    .contact-link:hover { transform: translateY(-3px); border-color: rgba(212,255,103,.28); }
+    .contact-link small { display: block; margin-bottom: 5px; color: #7d8090; font-size: 9px; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+    .contact-link strong { display: block; overflow-wrap: anywhere; font-size: 12px; }
+    .social-row { display: flex; flex-wrap: wrap; gap: 12px; grid-column: 1/-1; margin-top: 2px; }
+    .social-link { display: inline-flex; flex: 1 1 176px; align-items: center; gap: 10px; max-width: 240px; min-height: 54px; padding: 13px 16px; border: 1px solid rgba(255,255,255,.1); border-radius: 13px; color: #d7d8e0; background: rgba(255,255,255,.035); text-decoration: none; font-size: 12px; font-weight: 800; transition: transform .2s, border-color .2s, background .2s; }
+    .social-link:hover { transform: translateY(-2px); color: var(--lime); border-color: rgba(212,255,103,.3); background: rgba(212,255,103,.055); }
+    .social-link span { display: grid; width: 25px; height: 25px; flex: 0 0 25px; place-items: center; border-radius: 7px; color: #151910; background: var(--lime); font-size: 10px; }
+    footer { display: flex; justify-content: space-between; gap: 20px; padding: 22px 0 38px; border-top: 1px solid rgba(255,255,255,.07); color: #777a88; font-size: 9px; }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .shell { width: min(var(--max), calc(100% - 40px)); }
+      .hero { grid-template-columns: 1fr .82fr; min-height: 680px; gap: 10px; }
+      .hero h1 { font-size: clamp(58px, 9vw, 84px); }
+      .portrait { width: 250px; height: 330px; }
+      .ring { width: 390px; height: 390px; }
+      .ring.two { width: 320px; height: 320px; }
+      .nav-links { gap: 12px; }
+      .experience-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .experience-card:last-child { grid-column: 1/-1; min-height: 170px; }
+      .highlights-grid { grid-template-columns: 1fr 1fr; }
+      .highlight-card:last-child { grid-column: 1/-1; }
+    }
+    @media (min-width: 681px) and (max-width: 1300px) {
+      .hero-art { overflow: clip; }
+    }
+    @media (max-width: 680px) {
+      html { scroll-padding-top: 78px; }
+      .shell { width: calc(100% - 36px); }
+      .nav { top: 8px; width: calc(100% - 16px); min-height: 52px; padding: 7px 8px 7px 10px; border-radius: 15px; }
+      .brand { font-size: 0; }
+      .brand-mark { width: 36px; height: 36px; font-size: 12px; }
+      .nav-links { flex: 1; justify-content: space-around; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-links a { font-size: 8px; white-space: nowrap; }
+      .nav-links li:nth-child(5) { display: none; }
+      .nav-cta { min-height: 36px; padding: 0 9px; font-size: 8px; }
+      .language-picker { gap: 1px; padding: 2px; }
+      .language-option { min-height: 29px; padding: 0 6px; font-size: 8px; }
+      .language-full { display: none; }
+      .language-short { display: inline; }
+      .hero { min-height: auto; grid-template-columns: 1fr; padding-top: 112px; padding-bottom: 42px; }
+      .hero h1 { font-size: clamp(58px, 17vw, 88px); }
+      .hero-lead { font-size: 14px; }
+      .hero-art { min-height: 430px; margin-top: 8px; overflow: clip; }
+      .major-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 0;
+        border-radius: 16px;
+      }
+      .major-stat { min-height: 82px; padding: 14px; }
+      .portrait { width: 220px; height: 300px; }
+      .ring { width: 340px; height: 340px; }
+      .ring.two { width: 280px; height: 280px; }
+      .art-glow { width: 300px; height: 300px; }
+      .ring { width: 270px; height: 270px; }
+      .ring.two { width: 220px; height: 220px; }
+      .chip-1 { left: 1%; }
+      .chip-2 { right: 0; }
+      .chip-3 { left: 1%; }
+      .focus-card { right: 2%; bottom: 7%; min-width: 180px; }
+      .section { padding: 48px 0; }
+      .section-head { display: block; margin-bottom: 21px; }
+      .section-intro { margin-top: 12px; }
+      .section h2 { font-size: 38px; }
+      .about-card { grid-template-columns: 1fr; gap: 18px; padding: 24px; }
+      .about-stat { padding: 0 0 0 14px; }
+      .two-col, .project-grid, .experience-grid, .highlights-grid { grid-template-columns: 1fr; }
+      .project { min-height: 280px; }
+      .project h3 { margin-top: 48px; }
+      .experience-card:last-child, .highlight-card:last-child { grid-column: auto; }
+      .timeline-card { padding-inline: 18px; }
+      .timeline-item { grid-template-columns: 72px 1fr; gap: 10px; }
+      .contact-card { grid-template-columns: 1fr; }
+      .social-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .social-link { min-width: 0; justify-content: center; padding-inline: 10px; }
+      footer { flex-direction: column; gap: 7px; }
+    }
+    @media (max-width: 390px) {
+      .shell { width: calc(100% - 24px); }
+      .nav-links a { font-size: 7px; }
+      .hero h1 { font-size: 54px; }
+      .hero-art { min-height: 390px; }
+      .portrait { width: 200px; height: 275px; }
+      .art-glow { width: 270px; height: 270px; }
+      .ring { width: 240px; height: 240px; }
+      .ring.two { width: 195px; height: 195px; }
+      .float-chip { padding: 8px 9px; font-size: 8px; }
+      .focus-card { min-width: 168px; right: 0; }
+      .button { min-height: 44px; padding-inline: 13px; font-size: 10px; }
+      .social-row { grid-template-columns: 1fr; }
+      .social-link { justify-content: flex-start; padding-inline: 16px; }
+    }
+    @media (hover: none) { .hero-copy, .hero-art { transform: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+  <nav class="nav" aria-label="Main navigation">
+    <a class="brand" href="#home"><span class="brand-mark">H.</span><span>Harshvardhan</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#journey">Education</a></li>
+      <li><a href="#highlights">Highlights</a></li>
+    </ul>
+    <div class="language-picker" id="language-picker" role="group" aria-label="Choose language">
+      <button class="language-option" type="button" data-language="en" aria-label="Choose English" aria-pressed="true">EN</button>
+      <button class="language-option" type="button" data-language="pa" aria-label="Choose Punjabi" aria-pressed="false"><span class="language-full">ਪੰਜਾਬੀ</span><span class="language-short">ਪੰ</span></button>
+      <button class="language-option" type="button" data-language="hi" aria-label="Choose Hindi" aria-pressed="false"><span class="language-full">हिन्दी</span><span class="language-short">हि</span></button>
+    </div>
+    <a class="nav-cta" href="https://wa.me/918708083952?text=Hi%20Harshvardhan%2C%20I%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect%20about%20a%20potential%20collaboration.%20Looking%20forward%20to%20hearing%20from%20you!" target="_blank" rel="noopener">Let’s connect ↗</a>
+  </nav>
+
+  <main>
+    <header class="hero shell" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">Google Top 10 · Founder · 3× Hackathon Mentor</p>
+        <h1>Building what<span>comes next.</span></h1>
+        <p class="hero-lead">I’m <strong>Harshvardhan</strong>, a full stack developer and CSE Cybersecurity undergraduate creating student communities, digital experiences, and practical technology projects.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#work">Explore my work ↓</a>
+          <a class="button resume-download" href="resume.pdf" download="Harshvardhan-Resume.pdf">Download resume ↓</a>
+          <a class="button secondary" href="https://wa.me/918708083952?text=Hi%20Harshvardhan%2C%20I%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect%20about%20a%20potential%20collaboration.%20Looking%20forward%20to%20hearing%20from%20you!" target="_blank" rel="noopener">Start a conversation ↗</a>
+          <a class="button linkedin" href="https://www.linkedin.com/in/mr-harshvardhan-4140cucse/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+        <div class="hero-meta"><span class="pulse"></span> Kalayat, Kaithal, Haryana 136117, India</div>
+      </div>
+
+      <div class="hero-art" aria-label="Portrait of Harshvardhan">
+        <div class="art-glow"></div>
+        <div class="ring"></div>
+        <div class="ring two"></div>
+        <div class="portrait" id="portrait"><img src="harshimg.jpg" alt="Harshvardhan"></div>
+        <div class="float-chip chip-1">Full stack</div>
+        <div class="float-chip chip-2">Cybersecurity</div>
+        <div class="float-chip chip-3">Community</div>
+        <div class="focus-card"><small>Currently</small><strong>Founder · Ascent Circle</strong></div>
+      </div>
+    </header>
+
+    <div class="major-strip shell reveal" aria-label="Major profile highlights">
+      <div class="major-stat"><strong>Top 10</strong><span>Google Brand Ambassador</span></div>
+      <div class="major-stat"><strong>10,000+</strong><span>Community members</span></div>
+      <div class="major-stat"><strong>2,000+</strong><span>Students mentored</span></div>
+      <div class="major-stat"><strong>2× Founder</strong><span>Yantrakart &amp; Ascent Circle</span></div>
+    </div>
+
+    <section class="section shell reveal" id="about">
+      <div class="section-head">
+        <div><p class="kicker">01 / Introduction</p><h2>Who I am</h2></div>
+        <p class="section-intro">Developer mindset, community leadership, and a drive to turn ideas into useful experiences.</p>
+      </div>
+      <article class="card about-card" data-tilt>
+        <p class="about-copy">I build for people. My work spans full stack development, cybersecurity-focused studies, student communities, events, hackathons, and hands-on engineering initiatives.</p>
+        <div class="about-stat"><strong>Curious by nature</strong><span>Full stack · Cybersecurity<br>Community &amp; leadership</span></div>
+      </article>
+    </section>
+
+    <section class="section shell reveal" id="skills">
+      <div class="section-head">
+        <div><p class="kicker">02 / Toolkit</p><h2>Skills &amp; strengths</h2></div>
+        <p class="section-intro">A practical mix of technical foundations and leadership skills.</p>
+      </div>
+      <div class="two-col">
+        <article class="card inner-card" data-tilt>
+          <h3 class="card-title"><span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-11-2 14"/></svg></span>Technical</h3>
+          <div class="tags"><span class="tag">C++</span><span class="tag">Data Structures</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">Firebase</span><span class="tag">Full Stack Development</span><span class="tag">Cybersecurity</span></div>
+        </article>
+        <article class="card inner-card" data-tilt>
+          <h3 class="card-title"><span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2"/><path d="M3 19c.6-3.8 3-6 6-6s5.4 2.2 6 6M15 14c3.5 0 5.5 1.7 6 5"/></svg></span>Leadership &amp; community</h3>
+          <div class="tags"><span class="tag">Community Relations</span><span class="tag">Operations Management</span><span class="tag">Event Management</span><span class="tag">Outreach</span><span class="tag">Storytelling</span><span class="tag">Public Relations</span><span class="tag">Leadership</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell reveal" id="work">
+      <div class="section-head">
+        <div><p class="kicker">03 / Selected work</p><h2>Projects &amp; ventures</h2></div>
+        <p class="section-intro">Student-led ideas, practical products, and community initiatives.</p>
+      </div>
+      <div class="project-grid">
+        <article class="card project project-featured" data-tilt>
+          <div class="project-top"><span class="project-label">Founder · 2025 — Present</span><a class="project-arrow" href="https://yantrakartira.web.app" target="_blank" rel="noopener" aria-label="Visit Yantrakart">↗</a></div>
+          <h3>Yantrakart</h3>
+          <p>A student-led startup delivering affordable, hands-on IoT, CAD, and software projects for engineering students.</p>
+          <div class="case-details">
+            <div class="case-detail"><span>My role</span><strong>Founder</strong></div>
+            <div class="case-detail"><span>Focus</span><strong>IoT · CAD · Software</strong></div>
+            <div class="case-detail"><span>Web stack</span><strong>HTML · CSS · JavaScript · Node.js</strong></div>
+            <div class="case-detail"><span>Who it serves</span><strong>Engineering students</strong></div>
+            <div class="case-detail"><span>Approach</span><strong>Affordable, hands-on learning</strong></div>
+          </div>
+          <a class="button secondary project-visit" href="https://yantrakartira.web.app" target="_blank" rel="noopener">Explore Yantrakart ↗</a>
+          <div class="project-tags"><span>IoT</span><span>CAD</span><span>Software</span><span>Student Startup</span></div>
+        </article>
+        <div class="project-side">
+          <article class="card mini-project" data-tilt><div><h3>Ascent Circle</h3><p>A student-led community for academic collaboration, events, and peer learning across multiple colleges.</p><div class="mini-details"><span><strong>My role:</strong> Founder</span><span><strong>Focus:</strong> Student collaboration</span><span><strong>Web stack:</strong> HTML · CSS · JavaScript · Node.js</span></div><a class="mini-project-link" href="https://ascentcircle.web.app" target="_blank" rel="noopener">Visit Ascent Circle ↗</a></div></article>
+          <article class="card mini-project" data-tilt><div><h3>Project Expo</h3><p>Selected for a university-level Project Expo.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell reveal" id="journey">
+      <div class="section-head">
+        <div><p class="kicker">04 / Education</p><h2>Academic journey</h2></div>
+        <p class="section-intro">A foundation built through university coursework and academic achievements.</p>
+      </div>
+      <article class="card timeline-card" data-tilt>
+        <div class="timeline">
+          <div class="timeline-item"><div class="year">2024 — NOW</div><div><strong>B.E. Computer Science Engineering — Cybersecurity</strong><span>Chandigarh University, Punjab</span></div></div>
+          <div class="timeline-item"><div class="year">2023</div><div><strong>Class XII (CBSE)</strong><span>Sant Gyaneshwar Model School, Delhi</span></div></div>
+          <div class="timeline-item"><div class="year">2021</div><div><strong>Class X (CBSE)</strong><span>Shiksha Bharti Vidya Niketan, Haryana</span></div></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section shell reveal" id="experience">
+      <div class="section-head">
+        <div><p class="kicker">05 / Leadership</p><h2>Experience &amp; impact</h2></div>
+        <p class="section-intro">A selection of current and recent roles across technology communities and campus initiatives.</p>
+      </div>
+      <div class="experience-grid">
+        <article class="card experience-card" data-tilt><span class="number">01 / COMMUNITY</span><h3>Campus Leadership</h3><p>Marketing, operations, outreach, and campus ambassador roles across national student communities.</p><span class="role">Google · GeeksforGeeks · Unstop · Naukri</span></article>
+        <article class="card experience-card" data-tilt><span class="number">02 / EVENTS</span><h3>Events &amp; Hackathons</h3><p>3× Hackathon mentor, event organizer, and operator of student initiatives and technical communities.</p><span class="role">Hackathons · Hack Tech · ISTE · Genesis</span></article>
+        <article class="card experience-card" data-tilt><span class="number">03 / CAMPUS</span><h3>Student Leadership</h3><p>Class representative and active contributor to university clubs, communities, and project events.</p><span class="role">Class Rep · Ramanujam Club · Sci-Fi Club</span></article>
+      </div>
+    </section>
+
+    <section class="section shell reveal" id="highlights">
+      <div class="section-head">
+        <div><p class="kicker">06 / Highlights</p><h2>Beyond the code</h2></div>
+        <p class="section-intro">Recognition, languages, interests, and the things that keep me moving.</p>
+      </div>
+      <div class="highlights-grid">
+        <article class="card highlight-card achievement-card" data-tilt>
+          <h3><span class="icon-box">✦</span>Achievements</h3>
+          <div class="achievement-feature"><strong>Google Top 10 Brand Ambassador</strong><span>Recognized among top student brand ambassadors.</span></div>
+          <ul class="achievement-list">
+            <li>3× Hackathon mentor</li>
+            <li>Founder of Yantrakart and Ascent Circle</li>
+            <li>Won 1st prize in multiple academic courses under Advanced Credit Programme</li>
+            <li>Selected for Project Expo at university level</li>
+            <li>Recognized for academic performance and consistency</li>
+          </ul>
+        </article>
+        <article class="card highlight-card" data-tilt>
+          <h3><span class="icon-box">◎</span>Languages</h3>
+          <div class="language-row"><strong>Hindi</strong><div class="language-rating"><span>Fluent</span><div class="dots" aria-label="Fluent"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div></div>
+          <div class="language-row"><strong>English</strong><div class="language-rating"><span>Fluent</span><div class="dots" aria-label="Fluent"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div></div>
+          <div class="language-row"><strong>Punjabi</strong><div class="language-rating"><span>Fluent</span><div class="dots" aria-label="Fluent"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div></div>
+        </article>
+        <article class="card highlight-card" data-tilt>
+          <h3><span class="icon-box">+</span>Interests</h3>
+          <ul class="hobby-list"><li>Programming</li><li>Hackathons</li><li>Cybersecurity</li><li>Event building</li><li>Community</li><li>Learning</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell reveal" id="contact">
+      <div class="section-head">
+        <div><p class="kicker">07 / Contact</p><h2>Let’s build something.</h2></div>
+        <p class="section-intro">Have an idea, community, event, or opportunity? Let’s connect.</p>
+      </div>
+      <article class="card contact-card" data-tilt>
+        <a class="contact-link" href="https://wa.me/918708083952?text=Hi%20Harshvardhan%2C%20I%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect%20about%20a%20potential%20collaboration.%20Looking%20forward%20to%20hearing%20from%20you!" target="_blank" rel="noopener"><span class="icon-box">W</span><span><small>WhatsApp</small><strong>Start a conversation</strong></span></a>
+        <a class="contact-link" href="mailto:harshvats4140@gmail.com"><span class="icon-box">✉</span><span><small>Email</small><strong>harshvats4140@gmail.com</strong></span></a>
+        <div class="social-row">
+          <a class="social-link" href="https://www.linkedin.com/in/mr-harshvardhan-4140cucse/" target="_blank" rel="noopener"><span>in</span> LinkedIn ↗</a>
+          <a class="social-link" href="https://github.com/harshvats4140" target="_blank" rel="noopener"><span>GH</span> GitHub ↗</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="shell"><span>Harshvardhan · Kalayat, Kaithal, Haryana 136117, India</span><span>Developer · Cybersecurity · Community Builder</span></footer>
+
+  <script>
+    (() => {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+      const hero = document.querySelector(".hero");
+      const portrait = document.getElementById("portrait");
+      const cards = document.querySelectorAll("[data-tilt]");
+      const languagePicker = document.getElementById("language-picker");
+      const punjabi = new Map(Object.entries({
+        "Let’s connect ↗": "ਵਟਸਐਪ ਰਾਹੀਂ ਸੰਪਰਕ ਕਰੋ ↗",
+        "Let’s connect": "ਸੰਪਰਕ ਕਰੋ",
+        "About": "ਮੇਰੇ ਬਾਰੇ",
+        "Work": "ਕੰਮ",
+        "Experience": "ਤਜਰਬਾ",
+        "Education": "ਸਿੱਖਿਆ",
+        "Highlights": "ਖ਼ਾਸ ਗੱਲਾਂ",
+        "Developer · Founder · Builder": "ਡਿਵੈਲਪਰ · ਸੰਸਥਾਪਕ · ਨਿਰਮਾਤਾ",
+        "Google Top 10 · Founder · 3× Hackathon Mentor": "ਗੂਗਲ ਸਿਖਰਲੇ 10 · ਸੰਸਥਾਪਕ · 3× ਹੈਕਾਥਾਨ ਮੈਂਟਰ",
+        "Building what": "ਨਵਾਂ ਕੁਝ",
+        "comes next.": "ਬਣਾਉਂਦੇ ਹਾਂ।",
+        "I’m": "ਮੈਂ",
+        ", a full stack developer and CSE Cybersecurity undergraduate creating student communities, digital experiences, and practical technology projects.": ", ਫੁੱਲ-ਸਟੈਕ ਡਿਵੈਲਪਰ ਅਤੇ CSE ਸਾਈਬਰ ਸੁਰੱਖਿਆ ਦਾ ਵਿਦਿਆਰਥੀ ਹਾਂ। ਮੈਂ ਵਿਦਿਆਰਥੀ ਭਾਈਚਾਰੇ, ਡਿਜ਼ੀਟਲ ਤਜਰਬੇ ਅਤੇ ਵਰਤੋਂਯੋਗ ਤਕਨੀਕੀ ਪ੍ਰੋਜੈਕਟ ਬਣਾਉਂਦਾ ਹਾਂ।",
+        "Explore my work ↓": "ਮੇਰਾ ਕੰਮ ਵੇਖੋ ↓",
+        "Start a conversation ↗": "ਗੱਲਬਾਤ ਸ਼ੁਰੂ ਕਰੋ ↗",
+        "Download resume ↓": "ਰਿਜ਼ਿਊਮੇ ਡਾਊਨਲੋਡ ਕਰੋ ↓",
+        "Community members": "ਭਾਈਚਾਰੇ ਦੇ ਮੈਂਬਰ",
+        "Students mentored": "ਮਾਰਗਦਰਸ਼ਨ ਪ੍ਰਾਪਤ ਵਿਦਿਆਰਥੀ",
+        "Kalayat, Kaithal, Haryana 136117, India": "ਕਲਾਇਤ, ਕੈਥਲ, ਹਰਿਆਣਾ 136117, ਭਾਰਤ",
+        "Full stack": "ਫੁੱਲ-ਸਟੈਕ",
+        "Full Stack": "ਫੁੱਲ-ਸਟੈਕ",
+        "Full Stack Development": "ਫੁੱਲ-ਸਟੈਕ ਡਿਵੈਲਪਮੈਂਟ",
+        "Full stack · Cybersecurity": "ਫੁੱਲ-ਸਟੈਕ · ਸਾਈਬਰ ਸੁਰੱਖਿਆ",
+        "Cybersecurity": "ਸਾਈਬਰ ਸੁਰੱਖਿਆ",
+        "Community": "ਭਾਈਚਾਰਾ",
+        "Community Builder": "ਭਾਈਚਾਰਾ ਨਿਰਮਾਤਾ",
+        "Currently": "ਮੌਜੂਦਾ",
+        "Founder · Ascent Circle": "ਸੰਸਥਾਪਕ · ਅਸੈਂਟ ਸਰਕਲ",
+        "Top 10": "ਸਿਖਰਲੇ 10",
+        "2× Founder": "2× ਸੰਸਥਾਪਕ",
+        "3× Mentor": "3× ਮੈਂਟਰ",
+        "Major profile highlights": "ਮੇਰੀਆਂ ਮੁੱਖ ਪ੍ਰਾਪਤੀਆਂ",
+        "Google Brand Ambassador": "ਗੂਗਲ ਬ੍ਰਾਂਡ ਐਂਬੈਸਡਰ",
+        "Yantrakart & Ascent Circle": "ਯੰਤਰਕਾਰਟ ਅਤੇ ਅਸੈਂਟ ਸਰਕਲ",
+        "Hackathon mentoring": "ਹੈਕਾਥਾਨ ਮੈਂਟਰਿੰਗ",
+        "Developer & community builder": "ਡਿਵੈਲਪਰ ਅਤੇ ਭਾਈਚਾਰਾ ਨਿਰਮਾਤਾ",
+        "01 / Introduction": "01 / ਜਾਣ-ਪਛਾਣ",
+        "Who I am": "ਮੈਂ ਕੌਣ ਹਾਂ",
+        "Developer mindset, community leadership, and a drive to turn ideas into useful experiences.": "ਡਿਵੈਲਪਰ ਸੋਚ, ਭਾਈਚਾਰੇ ਦੀ ਅਗਵਾਈ ਅਤੇ ਵਿਚਾਰਾਂ ਨੂੰ ਲਾਭਦਾਇਕ ਤਜਰਬਿਆਂ ਵਿੱਚ ਬਦਲਣ ਦਾ ਜਜ਼ਬਾ।",
+        "I build for people. My work spans full stack development, cybersecurity-focused studies, student communities, events, hackathons, and hands-on engineering initiatives.": "ਮੈਂ ਲੋਕਾਂ ਲਈ ਚੀਜ਼ਾਂ ਬਣਾਉਂਦਾ ਹਾਂ। ਮੇਰੇ ਕੰਮ ਵਿੱਚ ਫੁੱਲ-ਸਟੈਕ ਡਿਵੈਲਪਮੈਂਟ, ਸਾਈਬਰ ਸੁਰੱਖਿਆ ਦੀ ਪੜ੍ਹਾਈ, ਵਿਦਿਆਰਥੀ ਭਾਈਚਾਰੇ, ਸਮਾਗਮ, ਹੈਕਾਥਾਨ ਅਤੇ ਵਿਹਾਰਕ ਇੰਜੀਨੀਅਰਿੰਗ ਪਹਿਲਕਦਮੀਆਂ ਸ਼ਾਮਲ ਹਨ।",
+        "Curious by nature": "ਜਿਗਿਆਸੂ ਸੁਭਾਅ",
+        "Community & leadership": "ਭਾਈਚਾਰਾ ਅਤੇ ਅਗਵਾਈ",
+        "02 / Toolkit": "02 / ਹੁਨਰ",
+        "Skills & strengths": "ਹੁਨਰ ਅਤੇ ਖੂਬੀਆਂ",
+        "A practical mix of technical foundations and leadership skills.": "ਤਕਨੀਕੀ ਬੁਨਿਆਦ ਅਤੇ ਅਗਵਾਈ ਦੇ ਹੁਨਰਾਂ ਦਾ ਵਿਹਾਰਕ ਸੁਮੇਲ।",
+        "Technical": "ਤਕਨੀਕੀ",
+        "Leadership & community": "ਅਗਵਾਈ ਅਤੇ ਭਾਈਚਾਰਾ",
+        "Community Relations": "ਭਾਈਚਾਰਕ ਸੰਬੰਧ",
+        "Operations Management": "ਕਾਰਜ ਪ੍ਰਬੰਧਨ",
+        "Event Management": "ਸਮਾਗਮ ਪ੍ਰਬੰਧਨ",
+        "Outreach": "ਸੰਪਰਕ ਅਤੇ ਪਹੁੰਚ",
+        "Storytelling": "ਕਹਾਣੀ ਕਹਿਣ ਦੀ ਕਲਾ",
+        "Public Relations": "ਲੋਕ ਸੰਪਰਕ",
+        "Student Startup": "ਵਿਦਿਆਰਥੀ ਸਟਾਰਟਅੱਪ",
+        "03 / Selected work": "03 / ਚੁਣਿਆ ਹੋਇਆ ਕੰਮ",
+        "Projects & ventures": "ਪ੍ਰੋਜੈਕਟ ਅਤੇ ਉੱਦਮ",
+        "Student-led ideas, practical products, and community initiatives.": "ਵਿਦਿਆਰਥੀਆਂ ਵੱਲੋਂ ਸ਼ੁਰੂ ਕੀਤੇ ਵਿਚਾਰ, ਵਿਹਾਰਕ ਉਤਪਾਦ ਅਤੇ ਭਾਈਚਾਰਕ ਪਹਿਲਕਦਮੀਆਂ।",
+        "Founder · 2025 — Present": "ਸੰਸਥਾਪਕ · 2025 — ਹੁਣ ਤੱਕ",
+        "A student-led startup delivering affordable, hands-on IoT, CAD, and software projects for engineering students.": "ਵਿਦਿਆਰਥੀਆਂ ਵੱਲੋਂ ਚਲਾਇਆ ਸਟਾਰਟਅੱਪ, ਜੋ ਇੰਜੀਨੀਅਰਿੰਗ ਵਿਦਿਆਰਥੀਆਂ ਲਈ ਕਿਫ਼ਾਇਤੀ ਅਤੇ ਵਿਹਾਰਕ IoT, CAD ਅਤੇ ਸਾਫਟਵੇਅਰ ਪ੍ਰੋਜੈਕਟ ਦਿੰਦਾ ਹੈ।",
+        "Explore Yantrakart": "ਯੰਤਰਕਾਰਟ ਵੇਖੋ",
+        "Founder of a growing student community for collaboration and peer learning.": "ਸਹਿਯੋਗ ਅਤੇ ਆਪਸੀ ਸਿੱਖਣ ਲਈ ਵਧ ਰਹੇ ਵਿਦਿਆਰਥੀ ਭਾਈਚਾਰੇ ਦਾ ਸੰਸਥਾਪਕ।",
+        "Selected for a university-level Project Expo.": "ਯੂਨੀਵਰਸਿਟੀ ਪੱਧਰ ਦੇ ਪ੍ਰੋਜੈਕਟ ਐਕਸਪੋ ਲਈ ਚੁਣਿਆ ਗਿਆ।",
+        "04 / Education": "04 / ਸਿੱਖਿਆ",
+        "Academic journey": "ਅਕਾਦਮਿਕ ਸਫ਼ਰ",
+        "2024 — NOW": "2024 — ਹੁਣ ਤੱਕ",
+        "B.E. Computer Science Engineering — Cybersecurity": "ਬੀ.ਈ. ਕੰਪਿਊਟਰ ਸਾਇੰਸ ਇੰਜੀਨੀਅਰਿੰਗ — ਸਾਈਬਰ ਸੁਰੱਖਿਆ",
+        "A foundation built through university coursework and academic achievements.": "ਯੂਨੀਵਰਸਿਟੀ ਦੀ ਪੜ੍ਹਾਈ ਅਤੇ ਅਕਾਦਮਿਕ ਪ੍ਰਾਪਤੀਆਂ ਰਾਹੀਂ ਬਣੀ ਮਜ਼ਬੂਤ ਬੁਨਿਆਦ।",
+        "Chandigarh University, Punjab": "ਚੰਡੀਗੜ੍ਹ ਯੂਨੀਵਰਸਿਟੀ, ਪੰਜਾਬ",
+        "Class XII (CBSE)": "ਬਾਰ੍ਹਵੀਂ ਜਮਾਤ (CBSE)",
+        "Sant Gyaneshwar Model School, Delhi": "ਸੰਤ ਗਿਆਨੇਸ਼ਵਰ ਮਾਡਲ ਸਕੂਲ, ਦਿੱਲੀ",
+        "Class X (CBSE)": "ਦਸਵੀਂ ਜਮਾਤ (CBSE)",
+        "Shiksha Bharti Vidya Niketan, Haryana": "ਸਿੱਖਿਆ ਭਾਰਤੀ ਵਿਦਿਆ ਨਿਕੇਤਨ, ਹਰਿਆਣਾ",
+        "05 / Leadership": "05 / ਅਗਵਾਈ",
+        "Leadership": "ਅਗਵਾਈ",
+        "Experience & impact": "ਤਜਰਬਾ ਅਤੇ ਪ੍ਰਭਾਵ",
+        "A selection of current and recent roles across technology communities and campus initiatives.": "ਤਕਨੀਕੀ ਭਾਈਚਾਰਿਆਂ ਅਤੇ ਕੈਂਪਸ ਪਹਿਲਕਦਮੀਆਂ ਵਿੱਚ ਮੌਜੂਦਾ ਅਤੇ ਪਿਛਲੀਆਂ ਭੂਮਿਕਾਵਾਂ ਦੀ ਝਲਕ।",
+        "01 / COMMUNITY": "01 / ਭਾਈਚਾਰਾ",
+        "Campus Leadership": "ਕੈਂਪਸ ਅਗਵਾਈ",
+        "Marketing, operations, outreach, and campus ambassador roles across national student communities.": "ਰਾਸ਼ਟਰੀ ਵਿਦਿਆਰਥੀ ਭਾਈਚਾਰਿਆਂ ਵਿੱਚ ਮਾਰਕੀਟਿੰਗ, ਕਾਰਜ ਪ੍ਰਬੰਧਨ, ਸੰਪਰਕ ਅਤੇ ਕੈਂਪਸ ਐਂਬੈਸਡਰ ਦੀਆਂ ਭੂਮਿਕਾਵਾਂ।",
+        "02 / EVENTS": "02 / ਸਮਾਗਮ",
+        "Events & Hackathons": "ਸਮਾਗਮ ਅਤੇ ਹੈਕਾਥਾਨ",
+        "3× Hackathon mentor, event organizer, and operator of student initiatives and technical communities.": "3 ਵਾਰ ਹੈਕਾਥਾਨ ਮੈਂਟਰ, ਸਮਾਗਮ ਪ੍ਰਬੰਧਕ ਅਤੇ ਵਿਦਿਆਰਥੀ ਪਹਿਲਕਦਮੀਆਂ ਤੇ ਤਕਨੀਕੀ ਭਾਈਚਾਰਿਆਂ ਦਾ ਸੰਚਾਲਕ।",
+        "03 / CAMPUS": "03 / ਕੈਂਪਸ",
+        "Student Leadership": "ਵਿਦਿਆਰਥੀ ਅਗਵਾਈ",
+        "Class representative and active contributor to university clubs, communities, and project events.": "ਕਲਾਸ ਪ੍ਰਤੀਨਿਧੀ ਅਤੇ ਯੂਨੀਵਰਸਿਟੀ ਕਲੱਬਾਂ, ਭਾਈਚਾਰਿਆਂ ਅਤੇ ਪ੍ਰੋਜੈਕਟ ਸਮਾਗਮਾਂ ਵਿੱਚ ਸਰਗਰਮ ਯੋਗਦਾਨੀ।",
+        "06 / Highlights": "06 / ਖ਼ਾਸ ਗੱਲਾਂ",
+        "Beyond the code": "ਕੋਡ ਤੋਂ ਅੱਗੇ",
+        "Recognition, languages, interests, and the things that keep me moving.": "ਸਨਮਾਨ, ਭਾਸ਼ਾਵਾਂ, ਦਿਲਚਸਪੀਆਂ ਅਤੇ ਮੇਰੀ ਪ੍ਰੇਰਣਾ ਦੇ ਸਰੋਤ।",
+        "Achievements": "ਪ੍ਰਾਪਤੀਆਂ",
+        "Google Top 10 Brand Ambassador": "ਗੂਗਲ ਦੇ ਸਿਖਰਲੇ 10 ਬ੍ਰਾਂਡ ਐਂਬੈਸਡਰਾਂ ਵਿੱਚ",
+        "Recognized among top student brand ambassadors.": "ਚੋਟੀ ਦੇ ਵਿਦਿਆਰਥੀ ਬ੍ਰਾਂਡ ਐਂਬੈਸਡਰਾਂ ਵਿੱਚ ਮਾਨਤਾ।",
+        "3× Hackathon mentor": "3 ਵਾਰ ਹੈਕਾਥਾਨ ਮੈਂਟਰ",
+        "Founder of Yantrakart and Ascent Circle": "ਯੰਤਰਕਾਰਟ ਅਤੇ ਅਸੈਂਟ ਸਰਕਲ ਦਾ ਸੰਸਥਾਪਕ",
+        "Won 1st prize in multiple academic courses under Advanced Credit Programme": "ਐਡਵਾਂਸਡ ਕ੍ਰੈਡਿਟ ਪ੍ਰੋਗਰਾਮ ਅਧੀਨ ਕਈ ਅਕਾਦਮਿਕ ਕੋਰਸਾਂ ਵਿੱਚ ਪਹਿਲਾ ਇਨਾਮ ਜਿੱਤਿਆ",
+        "Selected for Project Expo at university level": "ਯੂਨੀਵਰਸਿਟੀ ਪੱਧਰ ਦੇ ਪ੍ਰੋਜੈਕਟ ਐਕਸਪੋ ਲਈ ਚੁਣਿਆ ਗਿਆ",
+        "Recognized for academic performance and consistency": "ਅਕਾਦਮਿਕ ਪ੍ਰਦਰਸ਼ਨ ਅਤੇ ਲਗਾਤਾਰ ਮਿਹਨਤ ਲਈ ਮਾਨਤਾ",
+        "Languages": "ਭਾਸ਼ਾਵਾਂ",
+        "Hindi": "ਹਿੰਦੀ",
+        "English": "ਅੰਗਰੇਜ਼ੀ",
+        "Hackathons": "ਹੈਕਾਥਾਨ",
+        "Interests": "ਦਿਲਚਸਪੀਆਂ",
+        "Programming": "ਪ੍ਰੋਗਰਾਮਿੰਗ",
+        "Event building": "ਸਮਾਗਮ ਆਯੋਜਨ",
+        "Learning": "ਸਿੱਖਣਾ",
+        "07 / Contact": "07 / ਸੰਪਰਕ",
+        "Contact": "ਸੰਪਰਕ",
+        "Let’s build something.": "ਆਓ ਕੁਝ ਨਵਾਂ ਬਣਾਈਏ।",
+        "Have an idea, community, event, or opportunity? Let’s connect.": "ਕੋਈ ਵਿਚਾਰ, ਭਾਈਚਾਰਾ, ਸਮਾਗਮ ਜਾਂ ਮੌਕਾ ਹੈ? ਆਓ ਸੰਪਰਕ ਕਰੀਏ।",
+        "Email": "ਈਮੇਲ",
+        "Phone": "ਫ਼ੋਨ",
+        "WhatsApp": "ਵਟਸਐਪ",
+        "Fluent": "ਧਾਰਾਪ੍ਰਵਾਹ",
+        "Punjabi": "ਪੰਜਾਬੀ",
+        "LinkedIn ↗": "ਲਿੰਕਡਇਨ ↗",
+        "Visit Ascent Circle ↗": "ਅਸੈਂਟ ਸਰਕਲ ਵੇਖੋ ↗",
+        "Start a conversation": "ਗੱਲਬਾਤ ਸ਼ੁਰੂ ਕਰੋ",
+        "Explore Yantrakart ↗": "ਯੰਤਰਕਾਰਟ ਵੇਖੋ ↗",
+        "My role": "ਮੇਰੀ ਭੂਮਿਕਾ",
+        "My role:": "ਮੇਰੀ ਭੂਮਿਕਾ:",
+        "Focus": "ਧਿਆਨ",
+        "Focus:": "ਧਿਆਨ:",
+        "Web stack": "ਵੈੱਬ ਤਕਨੀਕਾਂ",
+        "Web stack:": "ਵੈੱਬ ਤਕਨੀਕਾਂ:",
+        "Who it serves": "ਕਿਸ ਲਈ",
+        "Engineering students": "ਇੰਜੀਨੀਅਰਿੰਗ ਵਿਦਿਆਰਥੀ",
+        "Approach": "ਤਰੀਕਾ",
+        "Affordable, hands-on learning": "ਕਿਫ਼ਾਇਤੀ ਅਤੇ ਵਿਹਾਰਕ ਸਿੱਖਿਆ",
+        "Founder": "ਸੰਸਥਾਪਕ",
+        "A student-led community for academic collaboration, events, and peer learning across multiple colleges.": "ਕਈ ਕਾਲਜਾਂ ਵਿੱਚ ਅਕਾਦਮਿਕ ਸਹਿਯੋਗ, ਸਮਾਗਮਾਂ ਅਤੇ ਆਪਸੀ ਸਿੱਖਿਆ ਲਈ ਵਿਦਿਆਰਥੀਆਂ ਵੱਲੋਂ ਬਣਾਇਆ ਭਾਈਚਾਰਾ।",
+        "Student collaboration": "ਵਿਦਿਆਰਥੀ ਸਹਿਯੋਗ",
+        "Visit Ascent Circle ↗": "ਅਸੈਂਟ ਸਰਕਲ ਵੇਖੋ ↗",
+        "Harshvardhan · Kalayat, Kaithal, Haryana 136117, India": "ਹਰਸ਼ਵਰਧਨ · ਕਲਾਇਤ, ਕੈਥਲ, ਹਰਿਆਣਾ 136117, ਭਾਰਤ",
+        "Developer · Cybersecurity · Community Builder": "ਡਿਵੈਲਪਰ · ਸਾਈਬਰ ਸੁਰੱਖਿਆ · ਭਾਈਚਾਰਾ ਨਿਰਮਾਤਾ"
+      }));
+      const hindi = new Map(Object.entries({
+        "Let’s connect ↗": "व्हाट्सऐप पर संपर्क करें ↗",
+        "Let’s connect": "संपर्क करें",
+        "About": "परिचय",
+        "Work": "काम",
+        "Experience": "अनुभव",
+        "Education": "शिक्षा",
+        "Highlights": "मुख्य बातें",
+        "Developer · Founder · Builder": "डेवलपर · संस्थापक · निर्माता",
+        "Google Top 10 · Founder · 3× Hackathon Mentor": "Google के शीर्ष 10 · संस्थापक · 3× हैकाथॉन मेंटर",
+        "Building what": "कुछ नया",
+        "comes next.": "बना रहा हूँ।",
+        "I’m": "मैं",
+        ", a full stack developer and CSE Cybersecurity undergraduate creating student communities, digital experiences, and practical technology projects.": ", फुल-स्टैक डेवलपर और CSE साइबर सुरक्षा का विद्यार्थी हूँ। मैं छात्र समुदाय, डिजिटल अनुभव और उपयोगी तकनीकी प्रोजेक्ट बनाता हूँ।",
+        "Explore my work ↓": "मेरा काम देखें ↓",
+        "Start a conversation ↗": "बातचीत शुरू करें ↗",
+        "Download resume ↓": "रिज़्यूमे डाउनलोड करें ↓",
+        "Community members": "समुदाय के सदस्य",
+        "Students mentored": "मार्गदर्शन पाए छात्र",
+        "Kalayat, Kaithal, Haryana 136117, India": "कलायत, कैथल, हरियाणा 136117, भारत",
+        "Full stack": "फुल-स्टैक",
+        "Full Stack": "फुल-स्टैक",
+        "Full Stack Development": "फुल-स्टैक डेवलपमेंट",
+        "Full stack · Cybersecurity": "फुल-स्टैक · साइबर सुरक्षा",
+        "Cybersecurity": "साइबर सुरक्षा",
+        "Community": "समुदाय",
+        "Community Builder": "समुदाय निर्माता",
+        "Currently": "वर्तमान",
+        "Founder · Ascent Circle": "संस्थापक · Ascent Circle",
+        "Top 10": "शीर्ष 10",
+        "2× Founder": "2× संस्थापक",
+        "3× Mentor": "3× मेंटर",
+        "Major profile highlights": "मेरी प्रमुख उपलब्धियाँ",
+        "Google Brand Ambassador": "Google ब्रांड एंबेसडर",
+        "Yantrakart & Ascent Circle": "Yantrakart और Ascent Circle",
+        "Hackathon mentoring": "हैकाथॉन मेंटरिंग",
+        "Developer & community builder": "डेवलपर और समुदाय निर्माता",
+        "01 / Introduction": "01 / परिचय",
+        "Who I am": "मैं कौन हूँ",
+        "Developer mindset, community leadership, and a drive to turn ideas into useful experiences.": "डेवलपर की सोच, समुदाय का नेतृत्व और विचारों को उपयोगी अनुभवों में बदलने का जुनून।",
+        "I build for people. My work spans full stack development, cybersecurity-focused studies, student communities, events, hackathons, and hands-on engineering initiatives.": "मैं लोगों के लिए उपयोगी चीज़ें बनाता हूँ। मेरा काम फुल-स्टैक डेवलपमेंट, साइबर सुरक्षा की पढ़ाई, छात्र समुदायों, आयोजनों, हैकाथॉन और व्यावहारिक इंजीनियरिंग पहलों तक फैला है।",
+        "Curious by nature": "स्वभाव से जिज्ञासु",
+        "Community & leadership": "समुदाय और नेतृत्व",
+        "02 / Toolkit": "02 / कौशल",
+        "Skills & strengths": "कौशल और खूबियाँ",
+        "A practical mix of technical foundations and leadership skills.": "तकनीकी आधार और नेतृत्व कौशल का व्यावहारिक मेल।",
+        "Technical": "तकनीकी",
+        "Leadership & community": "नेतृत्व और समुदाय",
+        "Community Relations": "सामुदायिक संबंध",
+        "Operations Management": "संचालन प्रबंधन",
+        "Event Management": "कार्यक्रम प्रबंधन",
+        "Outreach": "संपर्क और पहुँच",
+        "Storytelling": "कहानी कहने की कला",
+        "Public Relations": "जनसंपर्क",
+        "Student Startup": "छात्र स्टार्टअप",
+        "03 / Selected work": "03 / चुनिंदा काम",
+        "Projects & ventures": "प्रोजेक्ट और उद्यम",
+        "Student-led ideas, practical products, and community initiatives.": "छात्रों के विचार, व्यावहारिक उत्पाद और सामुदायिक पहल।",
+        "Founder · 2025 — Present": "संस्थापक · 2025 — वर्तमान",
+        "A student-led startup delivering affordable, hands-on IoT, CAD, and software projects for engineering students.": "छात्रों द्वारा शुरू किया गया स्टार्टअप, जो इंजीनियरिंग विद्यार्थियों के लिए किफ़ायती और व्यावहारिक IoT, CAD तथा सॉफ्टवेयर प्रोजेक्ट उपलब्ध कराता है।",
+        "Explore Yantrakart": "Yantrakart देखें",
+        "Explore Yantrakart ↗": "Yantrakart देखें ↗",
+        "My role": "मेरी भूमिका",
+        "My role:": "मेरी भूमिका:",
+        "Focus": "मुख्य क्षेत्र",
+        "Focus:": "मुख्य क्षेत्र:",
+        "Web stack": "वेब तकनीकें",
+        "Web stack:": "वेब तकनीकें:",
+        "Who it serves": "किसके लिए",
+        "Engineering students": "इंजीनियरिंग के विद्यार्थी",
+        "Approach": "तरीका",
+        "Affordable, hands-on learning": "किफ़ायती और व्यावहारिक शिक्षा",
+        "Founder": "संस्थापक",
+        "A student-led community for academic collaboration, events, and peer learning across multiple colleges.": "कई कॉलेजों में शैक्षणिक सहयोग, आयोजनों और साथियों के बीच सीखने के लिए विद्यार्थियों द्वारा बनाया गया समुदाय।",
+        "Student collaboration": "छात्र सहयोग",
+        "Visit Ascent Circle ↗": "Ascent Circle देखें ↗",
+        "Founder of a growing student community for collaboration and peer learning.": "सहयोग और साथियों के बीच सीखने के लिए बढ़ते छात्र समुदाय का संस्थापक।",
+        "Visit Ascent Circle ↗": "Ascent Circle देखें ↗",
+        "Selected for a university-level Project Expo.": "विश्वविद्यालय स्तर के Project Expo के लिए चयनित।",
+        "04 / Education": "04 / शिक्षा",
+        "Academic journey": "शैक्षणिक सफ़र",
+        "2024 — NOW": "2024 — वर्तमान",
+        "B.E. Computer Science Engineering — Cybersecurity": "बी.ई. कंप्यूटर साइंस इंजीनियरिंग — साइबर सुरक्षा",
+        "A foundation built through university coursework and academic achievements.": "विश्वविद्यालय की पढ़ाई और शैक्षणिक उपलब्धियों से बनी मज़बूत नींव।",
+        "Chandigarh University, Punjab": "चंडीगढ़ विश्वविद्यालय, पंजाब",
+        "Class XII (CBSE)": "कक्षा 12वीं (CBSE)",
+        "Sant Gyaneshwar Model School, Delhi": "संत ज्ञानेश्वर मॉडल स्कूल, दिल्ली",
+        "Class X (CBSE)": "कक्षा 10वीं (CBSE)",
+        "Shiksha Bharti Vidya Niketan, Haryana": "शिक्षा भारती विद्या निकेतन, हरियाणा",
+        "05 / Leadership": "05 / नेतृत्व",
+        "Leadership": "नेतृत्व",
+        "Experience & impact": "अनुभव और प्रभाव",
+        "A selection of current and recent roles across technology communities and campus initiatives.": "तकनीकी समुदायों और कैंपस पहलों में मेरी वर्तमान और हाल की भूमिकाओं की झलक।",
+        "01 / COMMUNITY": "01 / समुदाय",
+        "Campus Leadership": "कैंपस नेतृत्व",
+        "Marketing, operations, outreach, and campus ambassador roles across national student communities.": "राष्ट्रीय छात्र समुदायों में मार्केटिंग, संचालन, संपर्क और कैंपस एंबेसडर की भूमिकाएँ।",
+        "02 / EVENTS": "02 / आयोजन",
+        "Events & Hackathons": "आयोजन और हैकाथॉन",
+        "3× Hackathon mentor, event organizer, and operator of student initiatives and technical communities.": "3 बार हैकाथॉन मेंटर, कार्यक्रम आयोजक और छात्र पहलों व तकनीकी समुदायों का संचालक।",
+        "03 / CAMPUS": "03 / कैंपस",
+        "Student Leadership": "छात्र नेतृत्व",
+        "Class representative and active contributor to university clubs, communities, and project events.": "कक्षा प्रतिनिधि और विश्वविद्यालय क्लबों, समुदायों तथा प्रोजेक्ट आयोजनों में सक्रिय योगदानकर्ता।",
+        "06 / Highlights": "06 / मुख्य बातें",
+        "Beyond the code": "कोड से आगे",
+        "Recognition, languages, interests, and the things that keep me moving.": "सम्मान, भाषाएँ, रुचियाँ और मेरी प्रेरणा के स्रोत।",
+        "Achievements": "उपलब्धियाँ",
+        "Google Top 10 Brand Ambassador": "Google के शीर्ष 10 ब्रांड एंबेसडरों में",
+        "Recognized among top student brand ambassadors.": "शीर्ष छात्र ब्रांड एंबेसडरों में पहचान।",
+        "3× Hackathon mentor": "3 बार हैकाथॉन मेंटर",
+        "Founder of Yantrakart and Ascent Circle": "Yantrakart और Ascent Circle का संस्थापक",
+        "Won 1st prize in multiple academic courses under Advanced Credit Programme": "Advanced Credit Programme के कई शैक्षणिक पाठ्यक्रमों में प्रथम पुरस्कार जीता",
+        "Selected for Project Expo at university level": "विश्वविद्यालय स्तर के Project Expo के लिए चयनित",
+        "Recognized for academic performance and consistency": "शैक्षणिक प्रदर्शन और निरंतरता के लिए सम्मानित",
+        "Languages": "भाषाएँ",
+        "Hindi": "हिंदी",
+        "English": "अंग्रेज़ी",
+        "Punjabi": "पंजाबी",
+        "Fluent": "धाराप्रवाह",
+        "Hackathons": "हैकाथॉन",
+        "Interests": "रुचियाँ",
+        "Programming": "प्रोग्रामिंग",
+        "Event building": "कार्यक्रम आयोजन",
+        "Learning": "सीखना",
+        "07 / Contact": "07 / संपर्क",
+        "Contact": "संपर्क",
+        "Let’s build something.": "आइए, कुछ नया बनाएँ।",
+        "Have an idea, community, event, or opportunity? Let’s connect.": "कोई विचार, समुदाय, आयोजन या अवसर है? आइए संपर्क करें।",
+        "Email": "ईमेल",
+        "Phone": "फ़ोन",
+        "WhatsApp": "व्हाट्सऐप",
+        "Start a conversation": "बातचीत शुरू करें",
+        "LinkedIn ↗": "LinkedIn ↗",
+        "Harshvardhan · Kalayat, Kaithal, Haryana 136117, India": "हर्षवर्धन · कलायत, कैथल, हरियाणा 136117, भारत",
+        "Developer · Cybersecurity · Community Builder": "डेवलपर · साइबर सुरक्षा · समुदाय निर्माता"
+      }));
+      const originalText = new WeakMap();
+      const textWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      const textNodes = [];
+      while (textWalker.nextNode()) {
+        const node = textWalker.currentNode;
+        if (node.parentElement && !["SCRIPT", "STYLE"].includes(node.parentElement.tagName)) {
+          textNodes.push(node);
+          originalText.set(node, node.nodeValue);
+        }
+      }
+
+      languagePicker.addEventListener("click", (event) => {
+        const selectedButton = event.target.closest("[data-language]");
+        if (!selectedButton) return;
+        const selectedLanguage = selectedButton.dataset.language;
+        const translations = { pa: punjabi, hi: hindi };
+        const dictionary = translations[selectedLanguage];
+        document.documentElement.lang = selectedLanguage;
+        textNodes.forEach((node) => {
+          const english = originalText.get(node);
+          const trimmed = english.trim();
+          const translated = dictionary ? dictionary.get(trimmed) : null;
+          if (translated) {
+            const leading = english.match(/^\s*/)[0];
+            const trailing = english.match(/\s*$/)[0];
+            node.nodeValue = `${leading}${translated}${trailing}`;
+          } else {
+            node.nodeValue = english;
+          }
+        });
+        const nextLanguageNames = { en: "English", pa: "ਪੰਜਾਬੀ", hi: "हिन्दी" };
+        const switchLabels = {
+          en: { en: "Switch language to English", pa: "Switch language to Punjabi", hi: "Switch language to Hindi" },
+          pa: { en: "ਭਾਸ਼ਾ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਬਦਲੋ", pa: "ਭਾਸ਼ਾ ਪੰਜਾਬੀ ਵਿੱਚ ਬਦਲੋ", hi: "भाषा हिंदी में बदलें" },
+          hi: { en: "भाषा अंग्रेज़ी में बदलें", pa: "भाषा पंजाबी में बदलें", hi: "भाषा हिंदी में बदलें" }
+        };
+        const languageLabels = {
+          en: { nav: "Main navigation", highlights: "Major profile highlights", yantrakart: "Visit Yantrakart", picker: "Choose language" },
+          pa: { nav: "ਮੁੱਖ ਨੈਵੀਗੇਸ਼ਨ", highlights: "ਮੇਰੀਆਂ ਮੁੱਖ ਪ੍ਰਾਪਤੀਆਂ", yantrakart: "ਯੰਤਰਕਾਰਟ ਵੇਖੋ", picker: "ਭਾਸ਼ਾ ਚੁਣੋ" },
+          hi: { nav: "मुख्य नेविगेशन", highlights: "मेरी प्रमुख उपलब्धियाँ", yantrakart: "Yantrakart देखें", picker: "भाषा चुनें" }
+        };
+        document.querySelectorAll(".language-option").forEach((option) => {
+          option.setAttribute("aria-pressed", String(option === selectedButton));
+        });
+        languagePicker.setAttribute("aria-label", languageLabels[selectedLanguage].picker);
+        document.querySelector(".nav").setAttribute("aria-label", languageLabels[selectedLanguage].nav);
+        document.querySelector(".major-strip").setAttribute("aria-label", languageLabels[selectedLanguage].highlights);
+        document.querySelectorAll(".project-arrow").forEach((link) => {
+          link.setAttribute("aria-label", languageLabels[selectedLanguage].yantrakart);
+        });
+        const whatsappMessages = {
+          en: "Hi Harshvardhan, I came across your portfolio and would love to connect about a potential collaboration. Looking forward to hearing from you!",
+          pa: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਹਰਸ਼ਵਰਧਨ, ਮੈਂ ਤੁਹਾਡਾ ਪੋਰਟਫੋਲਿਓ ਵੇਖਿਆ ਹੈ ਅਤੇ ਇੱਕ ਸੰਭਾਵੀ ਸਹਿਯੋਗ ਬਾਰੇ ਗੱਲ ਕਰਨਾ ਚਾਹੁੰਦਾ/ਚਾਹੁੰਦੀ ਹਾਂ। ਤੁਹਾਡੇ ਜਵਾਬ ਦੀ ਉਡੀਕ ਰਹੇਗੀ!",
+          hi: "नमस्ते हर्षवर्धन, मैंने आपका पोर्टफोलियो देखा और संभावित सहयोग के बारे में आपसे बात करना चाहूँगा/चाहूँगी। आपके जवाब की प्रतीक्षा रहेगी!"
+        };
+        document.querySelectorAll('a[href^="https://wa.me/"]').forEach((link) => {
+          link.href = `https://wa.me/918708083952?text=${encodeURIComponent(whatsappMessages[selectedLanguage])}`;
+        });
+        document.title = {
+          en: "Harshvardhan — Developer & Community Builder",
+          pa: "ਹਰਸ਼ਵਰਧਨ — ਡਿਵੈਲਪਰ ਅਤੇ ਭਾਈਚਾਰਾ ਨਿਰਮਾਤਾ",
+          hi: "हर्षवर्धन — डेवलपर और समुदाय निर्माता"
+        }[selectedLanguage];
+      });
+
+      if (!reduceMotion.matches && finePointer.matches) {
+        hero.addEventListener("pointermove", (event) => {
+          const rect = hero.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width - .5;
+          const y = (event.clientY - rect.top) / rect.height - .5;
+          hero.style.setProperty("--cx", `${(x * -6).toFixed(2)}px`);
+          hero.style.setProperty("--cy", `${(y * -5).toFixed(2)}px`);
+          hero.style.setProperty("--ax", `${(x * 8).toFixed(2)}px`);
+          hero.style.setProperty("--ay", `${(y * 7).toFixed(2)}px`);
+          portrait.style.transform = `rotateY(${-10 + x * 9}deg) rotateX(${5 - y * 8}deg) translateZ(30px)`;
+        });
+        hero.addEventListener("pointerleave", () => {
+          hero.style.setProperty("--cx", "0px");
+          hero.style.setProperty("--cy", "0px");
+          hero.style.setProperty("--ax", "0px");
+          hero.style.setProperty("--ay", "0px");
+          portrait.style.transform = "";
+        });
+        cards.forEach((card) => {
+          card.addEventListener("pointermove", (event) => {
+            const rect = card.getBoundingClientRect();
+            const x = (event.clientX - rect.left) / rect.width - .5;
+            const y = (event.clientY - rect.top) / rect.height - .5;
+            card.style.transform = `perspective(900px) rotateY(${(x * 3).toFixed(2)}deg) rotateX(${(y * -3).toFixed(2)}deg) translateY(-3px)`;
+          });
+          card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+        });
+      }
+
+      const reveals = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window && !reduceMotion.matches) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: .12 });
+        reveals.forEach((item) => observer.observe(item));
+      } else {
+        reveals.forEach((item) => item.classList.add("visible"));
+      }
+    })();
+  </script>
+</body>
+</html>
