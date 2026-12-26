@@ -4,14 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090a0f">
-  <meta name="description" content="Portfolio of Harshvardhan — full stack developer, cybersecurity student, founder, and community builder.">
+  <meta name="description" content="Portfolio of Harshvardhan, a full-stack developer and cybersecurity undergraduate building software, student communities, and practical technology projects.">
   <meta name="keywords" content="Harshvardhan, full stack developer, cybersecurity, Chandigarh University, Ascent Circle, Yantrakart">
   <meta name="author" content="Harshvardhan">
-  <meta property="og:url" content="https://portfolio-blue-eta-msgpsuqz4o.vercel.app/">
+  <meta property="og:url" content="https://www.harshvats.cv/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Harshvardhan — Developer &amp; Community Builder">
-  <meta property="og:description" content="Full stack developer, cybersecurity student, founder, and community builder: 10,000+ community members and 2,000+ students mentored.">
-  <title>Harshvardhan — Developer & Community Builder</title>
+  <meta property="og:description" content="Full-stack developer and cybersecurity undergraduate building software projects and student communities.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Harshvardhan — Developer &amp; Community Builder">
+  <meta name="twitter:description" content="Full-stack developer and cybersecurity undergraduate building software projects and student communities.">
+  <title>Harshvardhan — Developer &amp; Community Builder</title>
   <style>
     :root {
       --bg: #090a0f;
@@ -551,6 +554,8 @@
     .icon-box { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 11px; color: var(--lime); background: rgba(212,255,103,.09); }
     .icon-box svg { width: 16px; height: 16px; }
     .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-group + .skill-group { margin-top: 18px; }
+    .skill-group h4 { margin: 0 0 9px; color: #a9a9b8; font-size: 10px; font-weight: 850; letter-spacing: .13em; text-transform: uppercase; }
     .tag {
       padding: 9px 11px;
       border: 1px solid rgba(255,255,255,.07);
@@ -639,13 +644,13 @@
     .mini-details strong { color: #e5e5ea; }
     .project-showcase {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
       margin-top: 16px;
     }
     .project-card {
       position: relative;
-      min-height: 220px;
+      min-height: 390px;
       overflow: clip;
       padding: 22px;
     }
@@ -1068,8 +1073,8 @@
     <button class="menu-toggle" type="button" hidden aria-controls="navigation" aria-expanded="false" aria-label="Menu"></button>
     <ul class="nav-links" id="navigation">
       <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
       <li><a href="#work">Work</a></li>
+      <li><a href="#skills">Skills</a></li>
       <li><a href="#journey">Education</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#highlights">Highlights</a></li>
@@ -1080,7 +1085,7 @@
       <button class="language-option" type="button" data-language="pa" aria-label="Choose Punjabi" aria-pressed="false"><span class="language-full">ਪੰਜਾਬੀ</span><span class="language-short">ਪੰ</span></button>
       <button class="language-option" type="button" data-language="hi" aria-label="Choose Hindi" aria-pressed="false"><span class="language-full">हिन्दी</span><span class="language-short">हि</span></button>
     </div>
-    <a class="nav-cta" href="https://wa.me/918708083952?text=Hi%20Harshvardhan%2C%20I%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect%20about%20a%20potential%20collaboration.%20Looking%20forward%20to%20hearing%20from%20you!" target="_blank" rel="noopener">Let’s connect ↗</a>
+    <a class="nav-cta" href="https://wa.me/918708083952?text=Hi%20Harshvardhan%2C%20I%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect%20about%20a%20potential%20collaboration.%20Looking%20forward%20to%20hearing%20from%20you!" target="_blank" rel="noopener noreferrer">Let’s connect ↗</a>
   </nav>
 
   <main>
@@ -1092,8 +1097,8 @@
         <div class="hero-actions">
           <a class="button primary" href="#work">Explore my work ↓</a>
           <a class="button resume-download" href="resume.pdf" download="Harshvardhan-Resume.pdf">Download resume ↓</a>
-          <a class="button secondary" href="https://wa.me/918708083952?text=Hi%20Harshvardhan%2C%20I%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect%20about%20a%20potential%20collaboration.%20Looking%20forward%20to%20hearing%20from%20you!" target="_blank" rel="noopener">Start a conversation ↗</a>
-          <a class="button linkedin" href="https://www.linkedin.com/in/mr-harshvardhan-4140cucse/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="button secondary" href="https://wa.me/918708083952?text=Hi%20Harshvardhan%2C%20I%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect%20about%20a%20potential%20collaboration.%20Looking%20forward%20to%20hearing%20from%20you!" target="_blank" rel="noopener noreferrer">Start a conversation ↗</a>
+          <a class="button linkedin" href="https://www.linkedin.com/in/mr-harshvardhan-4140cucse/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         </div>
         <div class="hero-meta"><span class="pulse"></span> Kalayat, Kaithal, Haryana 136117, India</div>
       </div>
@@ -1132,51 +1137,31 @@
       </article>
     </section>
 
-    <section class="section shell" id="skills">
-      <div class="section-head">
-        <div><p class="kicker">02 / Toolkit</p><h2>Skills &amp; strengths</h2></div>
-        <p class="section-intro">A practical mix of technical foundations and leadership skills.</p>
-      </div>
-      <div class="two-col">
-        <article class="card inner-card" data-tilt>
-          <h3 class="card-title"><span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-11-2 14"/></svg></span>Technical</h3>
-          <div class="tags"><span class="tag">C++</span><span class="tag">Java</span><span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">React.js</span><span class="tag">Node.js</span><span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">Firebase</span><span class="tag">REST APIs</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">VS Code</span></div>
-        </article>
-        <article class="card inner-card" data-tilt>
-          <h3 class="card-title"><span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2"/><path d="M3 19c.6-3.8 3-6 6-6s5.4 2.2 6 6M15 14c3.5 0 5.5 1.7 6 5"/></svg></span>Leadership &amp; community</h3>
-          <div class="tags"><span class="tag">Problem Solving</span><span class="tag">Team Collaboration</span><span class="tag">Time Management</span><span class="tag">Adaptability</span><span class="tag">Community Relations</span><span class="tag">Operations Management</span><span class="tag">Event Management</span><span class="tag">Outreach</span><span class="tag">Storytelling</span><span class="tag">Public Relations</span><span class="tag">Leadership</span></div>
-        </article>
-      </div>
-    </section>
+
 
     <section class="section shell" id="work">
       <div class="section-head">
-        <div><p class="kicker">03 / Selected work</p><h2>Projects &amp; ventures</h2></div>
+        <div><p class="kicker">02 / Selected work</p><h2>Projects &amp; ventures</h2></div>
         <p class="section-intro">Student-led ideas, practical products, and community initiatives.</p>
       </div>
       <div class="project-grid">
         <article class="card project project-featured" data-tilt>
-          <div class="project-top"><span class="project-label">Founder · June 2025 — Present</span><a class="project-arrow" href="https://ascentcircle.web.app" target="_blank" rel="noopener" aria-label="Visit Ascent Circle">↗</a></div>
+          <div class="project-top"><span class="project-label">Founder · November 2024 – Present</span><a class="project-arrow" href="https://ascentcircle.web.app" target="_blank" rel="noopener noreferrer" aria-label="Visit Ascent Circle">↗</a></div>
           <h3>Ascent Circle</h3>
-          <p>A rapidly growing student community for academic collaboration, technical events, peer learning, and opportunities across colleges.</p>
+          <p>A student community and learning platform for academic collaboration, technical events, peer learning, and opportunities across colleges.</p>
           <div class="case-details">
+            <div class="case-detail"><span>Problem</span><strong>Student learning and community access</strong></div>
             <div class="case-detail"><span>My role</span><strong>Founder</strong></div>
-            <div class="case-detail"><span>Focus</span><strong>Community · Events · Learning</strong></div>
-            <div class="case-detail"><span>Web stack</span><strong>HTML · CSS · JavaScript · Node.js</strong></div>
-            <div class="case-detail"><span>Community</span><strong>10,000+ members</strong></div>
-            <div class="case-detail"><span>Impact</span><strong>65+ technical events</strong></div>
+            <div class="case-detail"><span>Tech stack</span><strong>HTML · CSS · JavaScript · Node.js</strong></div>
+            <div class="case-detail"><span>Result</span><strong>10,000+ members · 65+ technical events</strong></div>
           </div>
-          <a class="button secondary project-visit" href="https://ascentcircle.web.app" target="_blank" rel="noopener">Visit Ascent Circle ↗</a>
+          <a class="button secondary project-visit" href="https://ascentcircle.web.app" target="_blank" rel="noopener noreferrer">Visit Ascent Circle ↗</a>
           <div class="project-tags"><span>Student Community</span><span>Leadership</span><span>Events</span><span>Peer Learning</span></div>
         </article>
         <div class="project-side">
           <article class="card mini-project" data-tilt>
             <span class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg></span>
-            <div><h3>Yantrakart</h3><p>A student-led startup delivering affordable, hands-on IoT, CAD, and software projects for engineering students.</p><div class="mini-details"><span><strong>My role:</strong> Founder</span><span><strong>Focus:</strong> IoT · CAD · Software</span><span><strong>Web stack:</strong> HTML · CSS · JavaScript · Node.js</span></div><a class="mini-project-link" href="https://yantrakartira.web.app" target="_blank" rel="noopener">Explore Yantrakart ↗</a></div>
-          </article>
-          <article class="card mini-project" data-tilt>
-            <span class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></span>
-            <div><h3>Software &amp; IoT Projects</h3><p>MailPilot · VoteChain · ThreatLens · Smart Dustbin</p><div class="mini-details"><span><strong>Selected:</strong> University-level Project Expo</span></div></div>
+            <div><h3>Yantrakart</h3><p>An e-commerce platform for IoT projects.</p><div class="mini-details"><span><strong>Problem:</strong> IoT project access</span><span><strong>My role:</strong> Founder</span><span><strong>Tech stack:</strong> HTML · CSS · JavaScript · Node.js</span><span><strong>Result:</strong> E-commerce platform for IoT projects</span></div><a class="mini-project-link" href="https://yantrakartira.web.app" target="_blank" rel="noopener noreferrer">Explore Yantrakart ↗</a></div>
           </article>
         </div>
       </div>
@@ -1185,33 +1170,59 @@
           <span class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg></span>
           <span class="project-index">01 / PLATFORM</span>
           <h3>MailPilot</h3>
-          <p>Email campaign management platform for creating and tracking outreach campaigns.</p>
-          <span class="role">HTML · CSS · JavaScript · Firebase</span>
-          <div class="project-tags"><span>June 2026</span><span>Email platform</span></div>
+          <div class="case-details">
+            <div class="case-detail"><span>Problem</span><strong>HTML email and bulk mail workflows</strong></div>
+            <div class="case-detail"><span>My role</span><strong>Solo developer</strong></div>
+            <div class="case-detail"><span>Tech stack</span><strong>HTML · CSS · JavaScript · Firebase</strong></div>
+            <div class="case-detail"><span>Result</span><strong>HTML email automation and bulk sending</strong></div>
+          </div>
+          <a class="button secondary project-visit" href="https://mailpilot.cv" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
         </article>
         <article class="card project-card" data-tilt>
           <span class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 10L3 7m9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg></span>
           <span class="project-index">02 / BLOCKCHAIN</span>
           <h3>VoteChain</h3>
-          <p>Secure online voting system designed for transparency and verifiable workflows.</p>
-          <span class="role">HTML · CSS · JavaScript · Blockchain</span>
+          <div class="case-details">
+            <div class="case-detail"><span>Problem</span><strong>Transparent online voting</strong></div>
+            <div class="case-detail"><span>My role</span><strong>Solo developer</strong></div>
+            <div class="case-detail"><span>Tech stack</span><strong>HTML · CSS · JavaScript · Blockchain</strong></div>
+            <div class="case-detail"><span>Result</span><strong>Blockchain-based voting platform</strong></div>
+          </div>
+          <span class="role project-link-pending">No public demo or repository supplied</span>
           <div class="project-tags"><span>April 2026</span><span>Secure voting</span></div>
         </article>
         <article class="card project-card" data-tilt>
           <span class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6"/></svg></span>
           <span class="project-index">03 / SECURITY</span>
           <h3>ThreatLens</h3>
-          <p>Cybersecurity monitoring platform for detecting and organizing digital threats.</p>
-          <span class="role">HTML · CSS · JavaScript · Firebase</span>
+          <div class="case-details">
+            <div class="case-detail"><span>Problem</span><strong>Phishing URL detection</strong></div>
+            <div class="case-detail"><span>My role</span><strong>Solo developer</strong></div>
+            <div class="case-detail"><span>Tech stack</span><strong>HTML · CSS · JavaScript · Firebase</strong></div>
+            <div class="case-detail"><span>Result</span><strong>Browser extension to detect phishing URLs</strong></div>
+          </div>
+          <a class="button secondary project-visit" href="https://github.com/Harshvats4140/threatlens" target="_blank" rel="noopener noreferrer">View GitHub ↗</a>
           <div class="project-tags"><span>February 2026</span><span>Cybersecurity</span></div>
         </article>
-        <article class="card project-card" data-tilt>
-          <span class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 7q10-9 20 0M5 11q7-6 14 0M8 15q4-3 8 0"/><circle cx="12" cy="19" r="1.5"/></svg></span>
-          <span class="project-index">04 / IOT</span>
-          <h3>Smart Dustbin</h3>
-          <p>Automated waste-management system powered by sensors and embedded electronics.</p>
-          <span class="role">IoT · Sensors · Automation</span>
-          <div class="project-tags"><span>August 2025</span><span>Automation</span></div>
+      </div>
+    </section>
+
+    <section class="section shell" id="skills">
+      <div class="section-head">
+        <div><p class="kicker">03 / Toolkit</p><h2>Skills &amp; strengths</h2></div>
+        <p class="section-intro">A practical mix of technical foundations and leadership skills.</p>
+      </div>
+      <div class="two-col">
+        <article class="card inner-card" data-tilt>
+          <h3 class="card-title"><span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-11-2 14"/></svg></span>Technical</h3>
+          <div class="skill-group"><h4>Security &amp; backend</h4><div class="tags"><span class="tag">Cybersecurity</span><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">REST APIs</span><span class="tag">Firebase</span><span class="tag">Supabase</span></div></div>
+          <div class="skill-group"><h4>Web &amp; systems</h4><div class="tags"><span class="tag">C</span><span class="tag">C++</span><span class="tag">Java</span><span class="tag">JavaScript</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">React.js</span><span class="tag">Node.js</span><span class="tag">MySQL</span><span class="tag">PostgreSQL</span></div></div>
+          <div class="skill-group"><h4>IoT &amp; hardware</h4><div class="tags"><span class="tag">Arduino</span><span class="tag">ESP32</span><span class="tag">AutoCAD</span></div></div>
+          <div class="skill-group"><h4>Tools &amp; deployment</h4><div class="tags"><span class="tag">Render</span><span class="tag">Vercel</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">VS Code</span></div></div>
+        </article>
+        <article class="card inner-card" data-tilt>
+          <h3 class="card-title"><span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2"/><path d="M3 19c.6-3.8 3-6 6-6s5.4 2.2 6 6M15 14c3.5 0 5.5 1.7 6 5"/></svg></span>Leadership &amp; community</h3>
+          <div class="tags"><span class="tag">Problem Solving</span><span class="tag">Team Collaboration</span><span class="tag">Time Management</span><span class="tag">Adaptability</span><span class="tag">Community Relations</span><span class="tag">Operations Management</span><span class="tag">Event Management</span><span class="tag">Outreach</span><span class="tag">Storytelling</span><span class="tag">Public Relations</span><span class="tag">Leadership</span></div>
         </article>
       </div>
     </section>
@@ -1236,16 +1247,15 @@
         <p class="section-intro">A selection of current and recent roles across technology communities and campus initiatives.</p>
       </div>
       <div class="experience-grid">
-        <article class="card experience-card" data-tilt><span class="number">01 / LEADERSHIP</span><h3>Community Leadership</h3><p>Founder of The Ascent Circle, leading 10,000+ members and 65+ technical events.</p><span class="role">June 2026 · The Ascent Circle</span></article>
-        <article class="card experience-card" data-tilt><span class="number">02 / CAMPUS</span><h3>Campus &amp; Marketing Roles</h3><p>Director of Marketing for Rotaract Club, Secretary of Apex Techno Warrior Society, and Joint Secretary of Ramanujam Club.</p><span class="role">Google · GFG · Unstop · Perplexity</span></article>
+        <article class="card experience-card" data-tilt><span class="number">01 / LEADERSHIP</span><h3>Community Leadership</h3><p>Founder, Ascent Circle</p><span class="role">November 2024 – Present</span></article>
+        <article class="card experience-card" data-tilt><span class="number">02 / CAMPUS</span><h3>Campus roles</h3><p>2× Campus Ambassador, Google<br>2× Campus Mantri, GeeksforGeeks<br>2× Campus Champion, Unstop</p></article>
         <article class="card experience-card" data-tilt><span class="number">03 / INTERNSHIPS</span><h3>Marketing &amp; Technology</h3><p>Internships across Hypedin, EventEye, Hack Tech, MendyGo, and SkillCraft Technology.</p><span class="role">2024–2026 · Associate &amp; Campus Roles</span></article>
       </div>
       <div class="section-head" style="margin-top:36px;margin-bottom:16px">
-        <div><p class="kicker">Experience timeline</p><h2 style="font-size:28px">Internships &amp; training</h2></div>
+        <div><p class="kicker">Selected internships</p><h2 style="font-size:28px">Internships &amp; training</h2></div>
       </div>
       <div class="internship-grid">
         <article class="card internship-card" data-tilt><span class="role">2026 · Associate Intern</span><h3>Hypedin</h3><p>Associate internship focused on professional growth and collaborative operations.</p></article>
-        <article class="card internship-card" data-tilt><span class="role">2025 · Campus Ambassador</span><h3>Google</h3><p>Represented Google on campus and supported student engagement initiatives.</p></article>
         <article class="card internship-card" data-tilt><span class="role">2025 · Community Intern</span><h3>EventEye</h3><p>Supported community management, events, and student engagement.</p></article>
         <article class="card internship-card" data-tilt><span class="role">2025 · Marketing &amp; PR</span><h3>Hack Tech</h3><p>Worked across marketing, public relations, and technology-community outreach.</p></article>
         <article class="card internship-card" data-tilt><span class="role">2025 · Outreach Associate</span><h3>MendyGo</h3><p>Contributed to outreach operations and partnership-focused communication.</p></article>
@@ -1290,11 +1300,11 @@
         <p class="section-intro">Have an idea, community, event, or opportunity? Let’s connect.</p>
       </div>
       <article class="card contact-card" data-tilt>
-        <a class="contact-link" href="https://wa.me/918708083952?text=Hi%20Harshvardhan%2C%20I%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect%20about%20a%20potential%20collaboration.%20Looking%20forward%20to%20hearing%20from%20you!" target="_blank" rel="noopener"><span class="icon-box">W</span><span><small>WhatsApp</small><strong>Start a conversation</strong></span></a>
+        <a class="contact-link" href="https://wa.me/918708083952?text=Hi%20Harshvardhan%2C%20I%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect%20about%20a%20potential%20collaboration.%20Looking%20forward%20to%20hearing%20from%20you!" target="_blank" rel="noopener noreferrer"><span class="icon-box">W</span><span><small>WhatsApp</small><strong>Start a conversation</strong></span></a>
         <a class="contact-link" href="mailto:harshvats4140@gmail.com"><span class="icon-box">✉</span><span><small>Email</small><strong>harshvats4140@gmail.com</strong></span></a>
         <div class="social-row">
-          <a class="social-link" href="https://www.linkedin.com/in/mr-harshvardhan-4140cucse/" target="_blank" rel="noopener"><span>in</span> LinkedIn ↗</a>
-          <a class="social-link" href="https://github.com/harshvats4140" target="_blank" rel="noopener"><span>GH</span> GitHub ↗</a>
+          <a class="social-link" href="https://www.linkedin.com/in/mr-harshvardhan-4140cucse/" target="_blank" rel="noopener noreferrer"><span>in</span> LinkedIn ↗</a>
+          <a class="social-link" href="https://github.com/harshvats4140" target="_blank" rel="noopener noreferrer"><span>GH</span> GitHub ↗</a>
         </div>
       </article>
     </section>
@@ -1398,7 +1408,6 @@
         "Start a conversation ↗": "ਗੱਲਬਾਤ ਸ਼ੁਰੂ ਕਰੋ ↗",
         "Download resume ↓": "ਰਿਜ਼ਿਊਮੇ ਡਾਊਨਲੋਡ ਕਰੋ ↓",
         "Community members": "ਭਾਈਚਾਰੇ ਦੇ ਮੈਂਬਰ",
-        "Students mentored": "ਮਾਰਗਦਰਸ਼ਨ ਪ੍ਰਾਪਤ ਵਿਦਿਆਰਥੀ",
         "Kalayat, Kaithal, Haryana 136117, India": "ਕਲਾਇਤ, ਕੈਥਲ, ਹਰਿਆਣਾ 136117, ਭਾਰਤ",
         "Full stack": "ਫੁੱਲ-ਸਟੈਕ",
         "Full Stack": "ਫੁੱਲ-ਸਟੈਕ",
@@ -1423,10 +1432,14 @@
         "I build for people. My work spans full stack development, cybersecurity-focused studies, student communities, events, hackathons, and hands-on engineering initiatives.": "ਮੈਂ ਲੋਕਾਂ ਲਈ ਚੀਜ਼ਾਂ ਬਣਾਉਂਦਾ ਹਾਂ। ਮੇਰੇ ਕੰਮ ਵਿੱਚ ਫੁੱਲ-ਸਟੈਕ ਡਿਵੈਲਪਮੈਂਟ, ਸਾਈਬਰ ਸੁਰੱਖਿਆ ਦੀ ਪੜ੍ਹਾਈ, ਵਿਦਿਆਰਥੀ ਭਾਈਚਾਰੇ, ਸਮਾਗਮ, ਹੈਕਾਥਾਨ ਅਤੇ ਵਿਹਾਰਕ ਇੰਜੀਨੀਅਰਿੰਗ ਪਹਿਲਕਦਮੀਆਂ ਸ਼ਾਮਲ ਹਨ।",
         "Curious by nature": "ਜਿਗਿਆਸੂ ਸੁਭਾਅ",
         "Community & leadership": "ਭਾਈਚਾਰਾ ਅਤੇ ਅਗਵਾਈ",
-        "02 / Toolkit": "02 / ਹੁਨਰ",
+        "03 / Toolkit": "03 / ਹੁਨਰ",
         "Skills & strengths": "ਹੁਨਰ ਅਤੇ ਖੂਬੀਆਂ",
         "A practical mix of technical foundations and leadership skills.": "ਤਕਨੀਕੀ ਬੁਨਿਆਦ ਅਤੇ ਅਗਵਾਈ ਦੇ ਹੁਨਰਾਂ ਦਾ ਵਿਹਾਰਕ ਸੁਮੇਲ।",
         "Technical": "ਤਕਨੀਕੀ",
+        "Security & backend": "ਸੁਰੱਖਿਆ ਅਤੇ ਬੈਕਐਂਡ",
+        "Web & systems": "ਵੈੱਬ ਅਤੇ ਸਿਸਟਮ",
+        "IoT & hardware": "IoT ਅਤੇ ਹਾਰਡਵੇਅਰ",
+        "Tools & deployment": "ਟੂਲ ਅਤੇ ਡਿਪਲਾਇਮੈਂਟ",
         "Leadership & community": "ਅਗਵਾਈ ਅਤੇ ਭਾਈਚਾਰਾ",
         "Community Relations": "ਭਾਈਚਾਰਕ ਸੰਬੰਧ",
         "Operations Management": "ਕਾਰਜ ਪ੍ਰਬੰਧਨ",
@@ -1435,7 +1448,7 @@
         "Storytelling": "ਕਹਾਣੀ ਕਹਿਣ ਦੀ ਕਲਾ",
         "Public Relations": "ਲੋਕ ਸੰਪਰਕ",
         "Student Startup": "ਵਿਦਿਆਰਥੀ ਸਟਾਰਟਅੱਪ",
-        "03 / Selected work": "03 / ਚੁਣਿਆ ਹੋਇਆ ਕੰਮ",
+        "02 / Selected work": "02 / ਚੁਣਿਆ ਹੋਇਆ ਕੰਮ",
         "Projects & ventures": "ਪ੍ਰੋਜੈਕਟ ਅਤੇ ਉੱਦਮ",
         "Student-led ideas, practical products, and community initiatives.": "ਵਿਦਿਆਰਥੀਆਂ ਵੱਲੋਂ ਸ਼ੁਰੂ ਕੀਤੇ ਵਿਚਾਰ, ਵਿਹਾਰਕ ਉਤਪਾਦ ਅਤੇ ਭਾਈਚਾਰਕ ਪਹਿਲਕਦਮੀਆਂ।",
         "Founder · 2025 — Present": "ਸੰਸਥਾਪਕ · 2025 — ਹੁਣ ਤੱਕ",
@@ -1459,6 +1472,15 @@
         "05 / Leadership": "05 / ਅਗਵਾਈ",
         "Leadership": "ਅਗਵਾਈ",
         "Experience & impact": "ਤਜਰਬਾ ਅਤੇ ਪ੍ਰਭਾਵ",
+        "Community Leadership": "ਭਾਈਚਾਰਕ ਅਗਵਾਈ",
+        "Founder, Ascent Circle": "ਅਸੈਂਟ ਸਰਕਲ ਦੇ ਸੰਸਥਾਪਕ",
+        "November 2024 – Present": "ਨਵੰਬਰ 2024 – ਹੁਣ ਤੱਕ",
+        "Campus roles": "ਕੈਂਪਸ ਭੂਮਿਕਾਵਾਂ",
+        "2× Campus Ambassador, Google": "Google ਦੇ 2 ਵਾਰ ਕੈਂਪਸ ਐਂਬੈਸਡਰ",
+        "2× Campus Mantri, GeeksforGeeks": "GeeksforGeeks ਦੇ 2 ਵਾਰ Campus Mantri",
+        "2× Campus Champion, Unstop": "Unstop ਦੇ 2 ਵਾਰ Campus Champion",
+        "Selected internships": "ਚੁਣੀਆਂ ਗਈਆਂ ਇੰਟਰਨਸ਼ਿਪਾਂ",
+        "Internships & training": "ਇੰਟਰਨਸ਼ਿਪਾਂ ਅਤੇ ਸਿਖਲਾਈ",
         "A selection of current and recent roles across technology communities and campus initiatives.": "ਤਕਨੀਕੀ ਭਾਈਚਾਰਿਆਂ ਅਤੇ ਕੈਂਪਸ ਪਹਿਲਕਦਮੀਆਂ ਵਿੱਚ ਮੌਜੂਦਾ ਅਤੇ ਪਿਛਲੀਆਂ ਭੂਮਿਕਾਵਾਂ ਦੀ ਝਲਕ।",
         "01 / COMMUNITY": "01 / ਭਾਈਚਾਰਾ",
         "Campus Leadership": "ਕੈਂਪਸ ਅਗਵਾਈ",
@@ -1503,6 +1525,35 @@
         "Explore Yantrakart ↗": "ਯੰਤਰਕਾਰਟ ਵੇਖੋ ↗",
         "My role": "ਮੇਰੀ ਭੂਮਿਕਾ",
         "My role:": "ਮੇਰੀ ਭੂਮਿਕਾ:",
+        "Problem": "ਸਮੱਸਿਆ",
+        "Result": "ਨਤੀਜਾ",
+        "Tech stack": "ਤਕਨੀਕੀ ਸਟੈਕ",
+        "Problem:": "ਸਮੱਸਿਆ:",
+        "Tech stack:": "ਤਕਨੀਕੀ ਸਟੈਕ:",
+        "Result:": "ਨਤੀਜਾ:",
+        "Founder · November 2024 – Present": "ਸੰਸਥਾਪਕ · ਨਵੰਬਰ 2024 – ਹੁਣ ਤੱਕ",
+        "A student community and learning platform for academic collaboration, technical events, peer learning, and opportunities across colleges.": "ਅਕਾਦਮਿਕ ਸਹਿਯੋਗ, ਤਕਨੀਕੀ ਸਮਾਗਮਾਂ, ਆਪਸੀ ਸਿੱਖਣ ਅਤੇ ਕਾਲਜਾਂ ਵਿੱਚ ਮੌਕਿਆਂ ਲਈ ਵਿਦਿਆਰਥੀ ਭਾਈਚਾਰਾ ਅਤੇ ਸਿੱਖਣ ਦਾ ਪਲੇਟਫਾਰਮ।",
+        "10,000+ members · 65+ technical events": "10,000+ ਮੈਂਬਰ · 65+ ਤਕਨੀਕੀ ਸਮਾਗਮ",
+        "01 / LEADERSHIP": "01 / ਅਗਵਾਈ",
+        "02 / CAMPUS": "02 / ਕੈਂਪਸ",
+        "03 / INTERNSHIPS": "03 / ਇੰਟਰਨਸ਼ਿਪਾਂ",
+        "Founder · Community leader": "ਸੰਸਥਾਪਕ · ਭਾਈਚਾਰਕ ਆਗੂ",        "Student learning and community access": "ਵਿਦਿਆਰਥੀ ਸਿੱਖਿਆ ਅਤੇ ਭਾਈਚਾਰੇ ਤੱਕ ਪਹੁੰਚ",
+        "Solo developer": "ਇਕੱਲੇ ਡਿਵੈਲਪਰ",
+        "HTML email and bulk mail workflows": "HTML ਈਮੇਲ ਅਤੇ ਬਲਕ ਮੇਲ ਦੇ ਕੰਮ",
+        "HTML email automation and bulk sending": "HTML ਈਮੇਲ ਆਟੋਮੇਸ਼ਨ ਅਤੇ ਬਲਕ ਭੇਜਣਾ",
+        "Transparent online voting": "ਪਾਰਦਰਸ਼ੀ ਆਨਲਾਈਨ ਵੋਟਿੰਗ",
+        "Blockchain-based voting platform": "ਬਲਾਕਚੇਨ-ਅਧਾਰਿਤ ਵੋਟਿੰਗ ਪਲੇਟਫਾਰਮ",
+        "Phishing URL detection": "ਫਿਸ਼ਿੰਗ URL ਦੀ ਪਛਾਣ",
+        "Browser extension to detect phishing URLs": "ਫਿਸ਼ਿੰਗ URL ਦੀ ਪਛਾਣ ਲਈ ਬ੍ਰਾਊਜ਼ਰ ਐਕਸਟੈਂਸ਼ਨ",
+        "No public demo or repository supplied": "ਕੋਈ ਜਨਤਕ ਡੈਮੋ ਜਾਂ ਰਿਪੋਜ਼ਟਰੀ ਨਹੀਂ ਦਿੱਤੀ",
+        "Live Demo ↗": "ਲਾਈਵ ਡੈਮੋ ↗",
+        "View GitHub ↗": "GitHub ਵੇਖੋ ↗",
+        "An e-commerce platform for IoT projects.": "IoT ਪ੍ਰੋਜੈਕਟਾਂ ਲਈ ਈ-ਕਾਮਰਸ ਪਲੇਟਫਾਰਮ।",
+        "IoT project access": "IoT ਪ੍ਰੋਜੈਕਟਾਂ ਤੱਕ ਪਹੁੰਚ",
+        "E-commerce platform for IoT projects": "IoT ਪ੍ਰੋਜੈਕਟਾਂ ਲਈ ਈ-ਕਾਮਰਸ ਪਲੇਟਫਾਰਮ",
+        "01 / PLATFORM": "01 / ਪਲੇਟਫਾਰਮ",
+        "02 / BLOCKCHAIN": "02 / ਬਲਾਕਚੇਨ",
+        "03 / SECURITY": "03 / ਸੁਰੱਖਿਆ",
         "Focus": "ਧਿਆਨ",
         "Focus:": "ਧਿਆਨ:",
         "Web stack": "ਵੈੱਬ ਤਕਨੀਕਾਂ",
@@ -1514,7 +1565,6 @@
         "Founder": "ਸੰਸਥਾਪਕ",
         "A student-led community for academic collaboration, events, and peer learning across multiple colleges.": "ਕਈ ਕਾਲਜਾਂ ਵਿੱਚ ਅਕਾਦਮਿਕ ਸਹਿਯੋਗ, ਸਮਾਗਮਾਂ ਅਤੇ ਆਪਸੀ ਸਿੱਖਿਆ ਲਈ ਵਿਦਿਆਰਥੀਆਂ ਵੱਲੋਂ ਬਣਾਇਆ ਭਾਈਚਾਰਾ।",
         "Student collaboration": "ਵਿਦਿਆਰਥੀ ਸਹਿਯੋਗ",
-        "Visit Ascent Circle ↗": "ਅਸੈਂਟ ਸਰਕਲ ਵੇਖੋ ↗",
         "Harshvardhan · Kalayat, Kaithal, Haryana 136117, India": "ਹਰਸ਼ਵਰਧਨ · ਕਲਾਇਤ, ਕੈਥਲ, ਹਰਿਆਣਾ 136117, ਭਾਰਤ",
         "Developer · Cybersecurity · Community Builder": "ਡਿਵੈਲਪਰ · ਸਾਈਬਰ ਸੁਰੱਖਿਆ · ਭਾਈਚਾਰਾ ਨਿਰਮਾਤਾ"
       }));
@@ -1537,7 +1587,6 @@
         "Start a conversation ↗": "बातचीत शुरू करें ↗",
         "Download resume ↓": "रिज़्यूमे डाउनलोड करें ↓",
         "Community members": "समुदाय के सदस्य",
-        "Students mentored": "मार्गदर्शन पाए छात्र",
         "Kalayat, Kaithal, Haryana 136117, India": "कलायत, कैथल, हरियाणा 136117, भारत",
         "Full stack": "फुल-स्टैक",
         "Full Stack": "फुल-स्टैक",
@@ -1562,10 +1611,14 @@
         "I build for people. My work spans full stack development, cybersecurity-focused studies, student communities, events, hackathons, and hands-on engineering initiatives.": "मैं लोगों के लिए उपयोगी चीज़ें बनाता हूँ। मेरा काम फुल-स्टैक डेवलपमेंट, साइबर सुरक्षा की पढ़ाई, छात्र समुदायों, आयोजनों, हैकाथॉन और व्यावहारिक इंजीनियरिंग पहलों तक फैला है।",
         "Curious by nature": "स्वभाव से जिज्ञासु",
         "Community & leadership": "समुदाय और नेतृत्व",
-        "02 / Toolkit": "02 / कौशल",
+        "03 / Toolkit": "03 / कौशल",
         "Skills & strengths": "कौशल और खूबियाँ",
         "A practical mix of technical foundations and leadership skills.": "तकनीकी आधार और नेतृत्व कौशल का व्यावहारिक मेल।",
         "Technical": "तकनीकी",
+        "Security & backend": "सुरक्षा और बैकएंड",
+        "Web & systems": "वेब और सिस्टम",
+        "IoT & hardware": "IoT और हार्डवेयर",
+        "Tools & deployment": "टूल और डिप्लॉयमेंट",
         "Leadership & community": "नेतृत्व और समुदाय",
         "Community Relations": "सामुदायिक संबंध",
         "Operations Management": "संचालन प्रबंधन",
@@ -1574,7 +1627,7 @@
         "Storytelling": "कहानी कहने की कला",
         "Public Relations": "जनसंपर्क",
         "Student Startup": "छात्र स्टार्टअप",
-        "03 / Selected work": "03 / चुनिंदा काम",
+        "02 / Selected work": "02 / चुनिंदा काम",
         "Projects & ventures": "प्रोजेक्ट और उद्यम",
         "Student-led ideas, practical products, and community initiatives.": "छात्रों के विचार, व्यावहारिक उत्पाद और सामुदायिक पहल।",
         "Founder · 2025 — Present": "संस्थापक · 2025 — वर्तमान",
@@ -1583,6 +1636,35 @@
         "Explore Yantrakart ↗": "Yantrakart देखें ↗",
         "My role": "मेरी भूमिका",
         "My role:": "मेरी भूमिका:",
+        "Problem": "समस्या",
+        "Result": "परिणाम",
+        "Tech stack": "टेक स्टैक",
+        "Problem:": "समस्या:",
+        "Tech stack:": "टेक स्टैक:",
+        "Result:": "परिणाम:",
+        "Founder · November 2024 – Present": "संस्थापक · नवंबर 2024 – वर्तमान",
+        "A student community and learning platform for academic collaboration, technical events, peer learning, and opportunities across colleges.": "शैक्षणिक सहयोग, तकनीकी आयोजनों, साथियों से सीखने और कॉलेजों में अवसरों के लिए छात्र समुदाय और सीखने का प्लेटफॉर्म।",
+        "10,000+ members · 65+ technical events": "10,000+ सदस्य · 65+ तकनीकी आयोजन",
+        "01 / LEADERSHIP": "01 / नेतृत्व",
+        "02 / CAMPUS": "02 / कैंपस",
+        "03 / INTERNSHIPS": "03 / इंटर्नशिप",
+        "Founder · Community leader": "संस्थापक · समुदाय के नेता",        "Student learning and community access": "छात्रों की पढ़ाई और समुदाय तक पहुँच",
+        "Solo developer": "एकल डेवलपर",
+        "HTML email and bulk mail workflows": "HTML ईमेल और बल्क मेल की प्रक्रिया",
+        "HTML email automation and bulk sending": "HTML ईमेल ऑटोमेशन और बल्क भेजना",
+        "Transparent online voting": "पारदर्शी ऑनलाइन मतदान",
+        "Blockchain-based voting platform": "ब्लॉकचेन-आधारित मतदान प्लेटफॉर्म",
+        "Phishing URL detection": "फ़िशिंग URL की पहचान",
+        "Browser extension to detect phishing URLs": "फ़िशिंग URL पहचानने वाला ब्राउज़र एक्सटेंशन",
+        "No public demo or repository supplied": "कोई सार्वजनिक डेमो या रिपॉज़िटरी उपलब्ध नहीं",
+        "Live Demo ↗": "लाइव डेमो ↗",
+        "View GitHub ↗": "GitHub देखें ↗",
+        "An e-commerce platform for IoT projects.": "IoT प्रोजेक्ट्स के लिए ई-कॉमर्स प्लेटफॉर्म।",
+        "IoT project access": "IoT प्रोजेक्ट तक पहुँच",
+        "E-commerce platform for IoT projects": "IoT प्रोजेक्ट्स के लिए ई-कॉमर्स प्लेटफॉर्म",
+        "01 / PLATFORM": "01 / प्लेटफॉर्म",
+        "02 / BLOCKCHAIN": "02 / ब्लॉकचेन",
+        "03 / SECURITY": "03 / सुरक्षा",
         "Focus": "मुख्य क्षेत्र",
         "Focus:": "मुख्य क्षेत्र:",
         "Web stack": "वेब तकनीकें",
@@ -1596,7 +1678,6 @@
         "Student collaboration": "छात्र सहयोग",
         "Visit Ascent Circle ↗": "Ascent Circle देखें ↗",
         "Founder of a growing student community for collaboration and peer learning.": "सहयोग और साथियों के बीच सीखने के लिए बढ़ते छात्र समुदाय का संस्थापक।",
-        "Visit Ascent Circle ↗": "Ascent Circle देखें ↗",
         "Selected for a university-level Project Expo.": "विश्वविद्यालय स्तर के Project Expo के लिए चयनित।",
         "04 / Education": "04 / शिक्षा",
         "Academic journey": "शैक्षणिक सफ़र",
@@ -1614,6 +1695,15 @@
         "05 / Leadership": "05 / नेतृत्व",
         "Leadership": "नेतृत्व",
         "Experience & impact": "अनुभव और प्रभाव",
+        "Community Leadership": "समुदाय नेतृत्व",
+        "Founder, Ascent Circle": "असेंट सर्कल के संस्थापक",
+        "November 2024 – Present": "नवंबर 2024 – वर्तमान",
+        "Campus roles": "कैंपस भूमिकाएँ",
+        "2× Campus Ambassador, Google": "Google में 2 बार कैंपस एम्बेसडर",
+        "2× Campus Mantri, GeeksforGeeks": "GeeksforGeeks में 2 बार कैंपस मंत्री",
+        "2× Campus Champion, Unstop": "Unstop में 2 बार कैंपस चैंपियन",
+        "Selected internships": "चयनित इंटर्नशिप",
+        "Internships & training": "इंटर्नशिप और प्रशिक्षण",
         "A selection of current and recent roles across technology communities and campus initiatives.": "तकनीकी समुदायों और कैंपस पहलों में मेरी वर्तमान और हाल की भूमिकाओं की झलक।",
         "01 / COMMUNITY": "01 / समुदाय",
         "Campus Leadership": "कैंपस नेतृत्व",
@@ -1686,25 +1776,26 @@
             node.nodeValue = english;
           }
         });
-        const nextLanguageNames = { en: "English", pa: "ਪੰਜਾਬੀ", hi: "हिन्दी" };
         const switchLabels = {
           en: { en: "Switch language to English", pa: "Switch language to Punjabi", hi: "Switch language to Hindi" },
           pa: { en: "ਭਾਸ਼ਾ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਬਦਲੋ", pa: "ਭਾਸ਼ਾ ਪੰਜਾਬੀ ਵਿੱਚ ਬਦਲੋ", hi: "भाषा हिंदी में बदलें" },
           hi: { en: "भाषा अंग्रेज़ी में बदलें", pa: "भाषा पंजाबी में बदलें", hi: "भाषा हिंदी में बदलें" }
         };
         const languageLabels = {
-          en: { nav: "Main navigation", highlights: "Major profile highlights", yantrakart: "Visit Ascent Circle", picker: "Choose language" },
-          pa: { nav: "ਮੁੱਖ ਨੈਵੀਗੇਸ਼ਨ", highlights: "ਮੇਰੀਆਂ ਮੁੱਖ ਪ੍ਰਾਪਤੀਆਂ", yantrakart: "ਅਸੈਂਟ ਸਰਕਲ ਵੇਖੋ", picker: "ਭਾਸ਼ਾ ਚੁਣੋ" },
-          hi: { nav: "मुख्य नेविगेशन", highlights: "मेरी प्रमुख उपलब्धियाँ", yantrakart: "Ascent Circle देखें", picker: "भाषा चुनें" }
+          en: { nav: "Main navigation", highlights: "Major profile highlights", ascentCircle: "Visit Ascent Circle", picker: "Choose language", backToTop: "Back to top" },
+          pa: { nav: "ਮੁੱਖ ਨੈਵੀਗੇਸ਼ਨ", highlights: "ਮੇਰੀਆਂ ਮੁੱਖ ਪ੍ਰਾਪਤੀਆਂ", ascentCircle: "ਅਸੈਂਟ ਸਰਕਲ ਵੇਖੋ", picker: "ਭਾਸ਼ਾ ਚੁਣੋ", backToTop: "ਸਿਖਰ 'ਤੇ ਵਾਪਸ ਜਾਓ" },
+          hi: { nav: "मुख्य नेविगेशन", highlights: "मेरी प्रमुख उपलब्धियाँ", ascentCircle: "Ascent Circle देखें", picker: "भाषा चुनें", backToTop: "शीर्ष पर वापस जाएँ" }
         };
         document.querySelectorAll(".language-option").forEach((option) => {
           option.setAttribute("aria-pressed", String(option === selectedButton));
+          option.setAttribute("aria-label", switchLabels[selectedLanguage][option.dataset.language]);
         });
         languagePicker.setAttribute("aria-label", languageLabels[selectedLanguage].picker);
         document.querySelector(".nav").setAttribute("aria-label", languageLabels[selectedLanguage].nav);
         document.querySelector(".major-strip").setAttribute("aria-label", languageLabels[selectedLanguage].highlights);
+        backToTop.setAttribute("aria-label", languageLabels[selectedLanguage].backToTop);
         document.querySelectorAll(".project-arrow").forEach((link) => {
-          link.setAttribute("aria-label", languageLabels[selectedLanguage].yantrakart);
+          link.setAttribute("aria-label", languageLabels[selectedLanguage].ascentCircle);
         });
         const whatsappMessages = {
           en: "Hi Harshvardhan, I came across your portfolio and would love to connect about a potential collaboration. Looking forward to hearing from you!",
@@ -1714,11 +1805,29 @@
         document.querySelectorAll('a[href^="https://wa.me/"]').forEach((link) => {
           link.href = `https://wa.me/918708083952?text=${encodeURIComponent(whatsappMessages[selectedLanguage])}`;
         });
-        document.title = {
-          en: "Harshvardhan — Developer & Community Builder",
-          pa: "ਹਰਸ਼ਵਰਧਨ — ਡਿਵੈਲਪਰ ਅਤੇ ਭਾਈਚਾਰਾ ਨਿਰਮਾਤਾ",
-          hi: "हर्षवर्धन — डेवलपर और समुदाय निर्माता"
+        const pageMetadata = {
+          en: {
+            title: "Harshvardhan — Developer & Community Builder",
+            description: "Portfolio of Harshvardhan, a full-stack developer and cybersecurity undergraduate building software, student communities, and practical technology projects.",
+            socialDescription: "Full-stack developer and cybersecurity undergraduate building software projects and student communities."
+          },
+          pa: {
+            title: "ਹਰਸ਼ਵਰਧਨ — ਡਿਵੈਲਪਰ ਅਤੇ ਭਾਈਚਾਰਾ ਨਿਰਮਾਤਾ",
+            description: "ਹਰਸ਼ਵਰਧਨ ਦਾ ਪੋਰਟਫੋਲਿਓ: ਫੁੱਲ-ਸਟੈਕ ਡਿਵੈਲਪਰ ਅਤੇ ਸਾਈਬਰ ਸੁਰੱਖਿਆ ਦਾ ਵਿਦਿਆਰਥੀ, ਜੋ ਸਾਫਟਵੇਅਰ, ਵਿਦਿਆਰਥੀ ਭਾਈਚਾਰੇ ਅਤੇ ਤਕਨੀਕੀ ਪ੍ਰੋਜੈਕਟ ਬਣਾਉਂਦਾ ਹੈ।",
+            socialDescription: "ਫੁੱਲ-ਸਟੈਕ ਡਿਵੈਲਪਰ ਅਤੇ ਸਾਈਬਰ ਸੁਰੱਖਿਆ ਦਾ ਵਿਦਿਆਰਥੀ, ਜੋ ਸਾਫਟਵੇਅਰ ਪ੍ਰੋਜੈਕਟ ਅਤੇ ਵਿਦਿਆਰਥੀ ਭਾਈਚਾਰੇ ਬਣਾਉਂਦਾ ਹੈ।"
+          },
+          hi: {
+            title: "हर्षवर्धन — डेवलपर और समुदाय निर्माता",
+            description: "हर्षवर्धन का पोर्टफोलियो: फुल-स्टैक डेवलपर और साइबर सुरक्षा का विद्यार्थी, जो सॉफ्टवेयर, छात्र समुदाय और तकनीकी प्रोजेक्ट बनाता है।",
+            socialDescription: "फुल-स्टैक डेवलपर और साइबर सुरक्षा का विद्यार्थी, जो सॉफ्टवेयर प्रोजेक्ट और छात्र समुदाय बनाता है।"
+          }
         }[selectedLanguage];
+        document.title = pageMetadata.title;
+        document.querySelector('meta[name="description"]').content = pageMetadata.description;
+        document.querySelector('meta[property="og:title"]').content = pageMetadata.title;
+        document.querySelector('meta[property="og:description"]').content = pageMetadata.socialDescription;
+        document.querySelector('meta[name="twitter:title"]').content = pageMetadata.title;
+        document.querySelector('meta[name="twitter:description"]').content = pageMetadata.socialDescription;
         updateScrollEffects();
         updateMarker();
       };
